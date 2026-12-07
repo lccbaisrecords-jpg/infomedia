@@ -3,158 +3,885 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Infomedia Portal - Desktop Admin Control Center</title>
+  <title>LCC Infomedia — Moderation Console</title>
   <style>
     :root {
-      --primary: #0284c7;
-      --bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --navy: #0f172a;
-      --border: #cbd5e1;
-      --success: #16a34a;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --hairline: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --potw: #b45309;
+      --potw-soft: #fffbeb;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
       --danger: #dc2626;
-      --fb-blue: #1877f2;
+      --danger-soft: #fef2f2;
+      --fb: #1877f2;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--navy); padding: 24px; display: flex; justify-content: center; min-height: 100vh; align-items: center; }
 
-    .login-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.9); display: flex; align-items: center; justify-content: center; z-index: 200; }
-    .login-card { background: #fff; padding: 30px; border-radius: 12px; width: 100%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-    .login-card h2 { color: var(--navy); margin-bottom: 20px; font-size: 20px; text-align: center; }
-    .login-group { margin-bottom: 16px; }
-    .login-group label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 6px; color: #64748b; text-transform: uppercase; }
-    .login-group input { width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: 6px; font-size: 14px; outline: none; }
-    .btn-login { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
 
-    .admin-container { width: 100%; max-width: 1200px; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; overflow: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    .admin-header { background: var(--navy); color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .admin-header h1 { font-size: 20px; font-weight: 800; }
-    .admin-header span { font-size: 13px; color: #94a3b8; }
+    /* Login Gate */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
 
-    .admin-body { padding: 24px; }
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 32px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
 
-    .config-card { background: #f8fafc; border: 1px solid var(--border); padding: 16px; border-radius: 8px; margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
-    .config-group { flex: 1; min-width: 220px; }
-    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #475569; text-transform: uppercase; }
-    input[type="text"] { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    .login-header {
+      margin-bottom: 24px;
+    }
 
-    .toggle-btn { padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; border: none; }
-    .toggle-btn.open { background: var(--success); color: white; }
-    .toggle-btn.closed { background: var(--danger); color: white; }
+    .login-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
 
-    h3 { font-size: 16px; margin-bottom: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-    .queue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .login-header p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
 
-    .review-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
-    .review-img-wrap { width: 100%; height: 200px; background: #000; position: relative; }
-    .review-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
 
-    .tag-pill { position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.8); color: #fff; font-size: 10px; font-weight: bold; padding: 4px 8px; border-radius: 4px; }
-    .tag-pill.potw { background: #8b5cf6; }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
 
-    .review-info { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .review-caption { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
-    .review-meta { font-size: 11.5px; color: #64748b; margin-bottom: 12px; }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
 
-    .action-row { display: flex; gap: 8px; }
-    .btn-ok { flex: 1; background: var(--success); color: #fff; border: none; padding: 10px; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 13px; }
-    .btn-no { flex: 1; background: var(--danger); color: #fff; border: none; padding: 10px; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
 
-    .empty-state { text-align: center; padding: 40px; color: #64748b; grid-column: 1 / -1; font-size: 14px; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #1e293b; }
+
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #1e40af; }
+
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-subtle); }
+
+    .btn-fb { background: var(--fb); color: #fff; }
+    .btn-fb:hover { background: #1565d8; }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Top App Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .navbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .nav-brand strong {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Quick Portal Status Pills in Header */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .status-chip:hover { background: var(--surface-subtle); }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .status-dot.open { background: var(--success); }
+    .status-dot.closed { background: var(--danger); }
+
+    .admin-user-pill {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-left: 6px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Review Cards Grid */
+    .queue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .review-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #14171c;
+      position: relative;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .review-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .review-img-wrap:hover img { transform: scale(1.02); }
+
+    .mode-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .mode-pill.potw { background: rgba(180, 83, 9, 0.88); }
+
+    .review-body {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .review-caption {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .review-caption.muted {
+      color: var(--ink-muted);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .review-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .review-meta strong { color: var(--ink-secondary); font-weight: 600; }
+
+    .decision-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-approve {
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-approve:hover { background: #166534; }
+
+    .btn-reject {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-reject:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* Settings View */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      gap: 12px;
+    }
+
+    .toggle-item strong { display: block; font-size: 13.5px; }
+    .toggle-item small { font-size: 12px; color: var(--ink-muted); }
+
+    .ios-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .ios-switch input:checked + .ios-slider { background: var(--success); }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(20px); }
+
+    .frame-preview-box {
+      margin-top: 10px;
+      width: 120px;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 14px 14px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .frame-preview-box.visible { display: block; }
+    .frame-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      z-index: 400;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Inspection Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .lightbox-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 720px) {
+      .lightbox-card { grid-template-columns: 1fr; overflow-y: auto; }
+    }
+
+    .lightbox-media {
+      background: #0f1115;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 80vh;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+    }
+
+    .lightbox-sidebar {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lightbox-close {
+      align-self: flex-end;
+      background: var(--surface-subtle);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
+  <!-- Login Overlay -->
   <div id="loginOverlay" class="login-overlay">
     <div class="login-card">
-      <h2>🔐 Admin Portal Login</h2>
+      <div class="login-header">
+        <h2>LCC Infomedia Admin</h2>
+        <p>Sign in to moderate student submissions and portal settings.</p>
+      </div>
       <form onsubmit="handleAdminLogin(event)">
-        <div class="login-group">
-          <label>Username</label>
-          <input type="text" id="adminUser" required />
+        <div class="field">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" class="input" autocomplete="username" required />
         </div>
-        <div class="login-group">
-          <label>Password</label>
-          <input type="password" id="adminPass" required />
+        <div class="field">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" class="input" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn-login">Login to Control Center</button>
-        <div id="loginError" style="color:var(--danger); font-size:12px; text-align:center; margin-top:10px; font-weight:600;"></div>
+        <button type="submit" id="btnLoginSubmit" class="btn btn-primary" style="width:100%; padding:11px;">Sign In</button>
+        <div id="loginError" style="color:var(--danger); font-size:12.5px; text-align:center; margin-top:12px; font-weight:500;"></div>
       </form>
     </div>
   </div>
 
-  <div class="admin-container hidden" id="adminDashboard">
-    <div class="admin-header">
-      <h1>🛡️ Infomedia Desktop Admin Portal</h1>
-      <span id="adminSessionInfo">Logged in</span>
-    </div>
-
-    <div class="admin-body">
-      <div class="config-card">
-        <div class="config-group">
-          <label>Public Student Portal Link</label>
-          <input type="text" id="portalLink" readonly style="background:#e2e8f0; color:#334155; cursor:pointer;" onclick="this.select(); navigator.clipboard && navigator.clipboard.writeText(this.value); alert('Copied student portal link!');" />
-        </div>
-        <div class="config-group">
-          <label>Active Transparent Frame URL (PNG)</label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="frameUrlInput" placeholder="Paste direct image link..." />
-            <button onclick="saveFrameUrl()" style="padding: 10px 14px; background: var(--primary); color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">Set</button>
-          </div>
-        </div>
-        <div style="display:flex; gap:10px; align-items:flex-end;">
-          <div>
-            <label>Live POV Status</label>
-            <button id="povToggleBtn" class="toggle-btn open" onclick="toggleSystemStatus('POV_STATUS')">OPEN</button>
-          </div>
-          <div>
-            <label>POTW Status</label>
-            <button id="potwToggleBtn" class="toggle-btn open" onclick="toggleSystemStatus('POTW_STATUS')">OPEN</button>
-          </div>
-        </div>
+  <!-- Inspection Lightbox -->
+  <div id="lightboxModal" class="lightbox hidden" onclick="if (event.target === this) closeLightbox()">
+    <div class="lightbox-card">
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="Full submission preview" />
+      </div>
+      <div class="lightbox-sidebar">
         <div>
-          <button onclick="openApprovedFolder()" style="padding: 10px 16px; background: var(--fb-blue); color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-right: 8px;">📁 Open Approved Folder (FB)</button>
-          <button onclick="loadDashboardData()" style="padding: 10px 16px; background: var(--primary); color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🔄 Refresh</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span id="lbModeBadge" style="font-size:12px; font-weight:700; color:var(--accent);">Live Event POV</span>
+            <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <p id="lbCaption" style="font-size:15px; font-weight:600; color:var(--ink); line-height:1.45; margin-bottom:12px;"></p>
+          <div id="lbMeta" style="font-size:12.5px; color:var(--ink-muted); line-height:1.6;"></div>
+        </div>
+        <div class="decision-row">
+          <button type="button" class="btn-approve" id="lbApproveBtn">Approve</button>
+          <button type="button" class="btn-reject" id="lbRejectBtn">Reject</button>
         </div>
       </div>
-
-      <h3><span>Pending Submissions (Evaluation Queue)</span></h3>
-      <div id="queueGrid" class="queue-grid">
-        <div class="empty-state">Fetching pending student submissions...</div>
-      </div>
     </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Main Dashboard -->
+  <div id="adminDashboard" class="hidden">
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="nav-left">
+          <div class="nav-brand">
+            <img src="logo.png" alt="LCC Infomedia" onerror="this.style.display='none'" />
+            <strong>Infomedia Console</strong>
+          </div>
+          <div class="nav-tabs">
+            <button type="button" class="nav-tab active" id="tabQueue" onclick="switchView('queue')">
+              Review Queue <span id="navQueueCount" class="badge-count">0</span>
+            </button>
+            <button type="button" class="nav-tab" id="tabSettings" onclick="switchView('settings')">
+              Portal Settings
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <button type="button" class="status-chip" id="hdrPovChip" onclick="toggleSystemStatus('POV_STATUS')" title="Click to toggle Live POV">
+            <span class="status-dot open" id="hdrPovDot"></span> POV: <span id="hdrPovText">Open</span>
+          </button>
+          <button type="button" class="status-chip" id="hdrPotwChip" onclick="toggleSystemStatus('POTW_STATUS')" title="Click to toggle Photo of the Week">
+            <span class="status-dot open" id="hdrPotwDot"></span> POTW: <span id="hdrPotwText">Open</span>
+          </button>
+          <span class="admin-user-pill" id="adminSessionInfo">Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="workspace">
+      <!-- Primary View: Review Queue (80/20 Pareto Focus) -->
+      <section id="viewQueue">
+        <div class="toolbar">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" id="filterAll" onclick="setFilter('ALL')">All (0)</button>
+            <button type="button" class="filter-pill" id="filterPov" onclick="setFilter('EVENT_POV')">Live POV (0)</button>
+            <button type="button" class="filter-pill" id="filterPotw" onclick="setFilter('PHOTO_OF_THE_WEEK')">Photo of the Week (0)</button>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-fb" onclick="openApprovedFolder()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Approved Folder (FB)
+            </button>
+            <button type="button" class="btn btn-outline" onclick="loadDashboardData()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div id="queueGrid" class="queue-grid">
+          <div class="empty-state">Loading pending submissions...</div>
+        </div>
+      </section>
+
+      <!-- Secondary View: Portal Settings -->
+      <section id="viewSettings" class="hidden">
+        <div class="settings-grid">
+          <div class="panel">
+            <h3>Active Event &amp; Challenge Configuration</h3>
+            <p class="panel-sub">Updates sync automatically to the student submission portal.</p>
+
+            <div class="field">
+              <label for="eventNameInput">Active Live POV Event Name</label>
+              <input type="text" id="eventNameInput" class="input" placeholder="e.g. LCC Intramurals 2026" />
+            </div>
+
+            <div class="field">
+              <label for="potwThemeInput">Photo of the Week Theme</label>
+              <input type="text" id="potwThemeInput" class="input" placeholder="e.g. Week 4: Golden Hour on Campus" />
+            </div>
+
+            <div class="field">
+              <label for="frameUrlInput">Transparent Event Frame URL (PNG or Google Drive link)</label>
+              <input type="text" id="frameUrlInput" class="input" placeholder="Paste direct PNG or Drive share link..." />
+              <div id="framePreviewBox" class="frame-preview-box">
+                <img id="framePreviewImg" src="" alt="Event frame preview" />
+              </div>
+            </div>
+
+            <button type="button" id="btnSaveSettings" class="btn btn-accent" onclick="savePortalSettings()">Save Changes</button>
+          </div>
+
+          <div class="panel">
+            <h3>Portal Availability &amp; Sharing</h3>
+            <p class="panel-sub">Control which submission tabs students can access.</p>
+
+            <div class="toggle-list">
+              <label class="toggle-item" for="povSwitch">
+                <div>
+                  <strong>Live Event POV</strong>
+                  <small>Accept framed snapshots during campus events</small>
+                </div>
+                <span class="ios-switch">
+                  <input type="checkbox" id="povSwitch" onchange="toggleSystemStatus('POV_STATUS')" />
+                  <span class="ios-slider"></span>
+                </span>
+              </label>
+
+              <label class="toggle-item" for="potwSwitch">
+                <div>
+                  <strong>Photo of the Week</strong>
+                  <small>Accept clean entries for weekly challenges</small>
+                </div>
+                <span class="ios-switch">
+                  <input type="checkbox" id="potwSwitch" onchange="toggleSystemStatus('POTW_STATUS')" />
+                  <span class="ios-slider"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="field" style="margin-bottom: 0;">
+              <label for="portalLink">Student Portal Link</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="portalLink" class="input" readonly style="background: var(--surface-subtle); color: var(--ink-secondary);" />
+                <button type="button" class="btn btn-outline" onclick="copyPortalLink()">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhtlzVkpgssG0lMrZY0VD_u85Czif_aaRjUXZSvcorfWw0hJNBqdnyzTWggC6MuajR/exec";
     let loggedInAdminName = "";
     let systemSettings = {};
+    let pendingItems = [];
+    let activeFilter = "ALL";
+    let toastTimer = null;
+
+    function postApi(payload) {
+      return fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(res => res.json());
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.innerText = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function switchView(view) {
+      document.getElementById('viewQueue').classList.toggle('hidden', view !== 'queue');
+      document.getElementById('viewSettings').classList.toggle('hidden', view !== 'settings');
+      document.getElementById('tabQueue').classList.toggle('active', view === 'queue');
+      document.getElementById('tabSettings').classList.toggle('active', view === 'settings');
+    }
 
     function handleAdminLogin(e) {
       e.preventDefault();
-      const user = document.getElementById('adminUser').value;
+      const user = document.getElementById('adminUser').value.trim();
       const pass = document.getElementById('adminPass').value;
       const errDiv = document.getElementById('loginError');
+      const btn = document.getElementById('btnLoginSubmit');
 
-      errDiv.innerText = "Verifying credentials...";
+      btn.disabled = true;
+      btn.innerText = "Signing in...";
+      errDiv.innerText = "";
 
-      fetch(`${APPS_SCRIPT_URL}?action=login&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}`)
-        .then(res => res.json())
+      postApi({ action: "login", user, pass })
         .then(res => {
+          btn.disabled = false;
+          btn.innerText = "Sign In";
           if (res.success) {
             loggedInAdminName = res.fullName;
             document.getElementById('loginOverlay').classList.add('hidden');
             document.getElementById('adminDashboard').classList.remove('hidden');
-            document.getElementById('adminSessionInfo').innerText = `Logged in as: ${res.fullName}`;
-            document.getElementById('portalLink').value = window.location.href.replace('admin.html', 'index.html');
+            document.getElementById('adminSessionInfo').innerText = res.fullName;
+            document.getElementById('portalLink').value = new URL('index.html', window.location.href).href;
             loadDashboardData();
           } else {
-            errDiv.innerText = res.error;
+            errDiv.innerText = res.error || "Invalid credentials.";
           }
         })
-        .catch(() => { errDiv.innerText = "Connection error during login."; });
+        .catch(() => {
+          btn.disabled = false;
+          btn.innerText = "Sign In";
+          errDiv.innerText = "Connection error during sign in.";
+        });
     }
 
     function loadDashboardData() {
@@ -168,26 +895,64 @@
         .then(res => {
           if (res.success && res.settings) {
             systemSettings = res.settings;
+            document.getElementById('eventNameInput').value = systemSettings.ACTIVE_EVENT_NAME || "";
+            document.getElementById('potwThemeInput').value = systemSettings.ACTIVE_POTW_THEME || "";
             document.getElementById('frameUrlInput').value = systemSettings.ACTIVE_FRAME_URL || "";
 
-            const povBtn = document.getElementById('povToggleBtn');
-            povBtn.innerText = systemSettings.POV_STATUS || "OPEN";
-            povBtn.className = `toggle-btn ${(systemSettings.POV_STATUS || "OPEN") === 'OPEN' ? 'open' : 'closed'}`;
+            const framePreviewUrl = systemSettings.ACTIVE_FRAME_RENDER_URL || systemSettings.ACTIVE_FRAME_URL;
+            const previewBox = document.getElementById('framePreviewBox');
+            if (framePreviewUrl) {
+              document.getElementById('framePreviewImg').src = framePreviewUrl;
+              previewBox.classList.add('visible');
+            } else {
+              previewBox.classList.remove('visible');
+            }
 
-            const potwBtn = document.getElementById('potwToggleBtn');
-            potwBtn.innerText = systemSettings.POTW_STATUS || "OPEN";
-            potwBtn.className = `toggle-btn ${(systemSettings.POTW_STATUS || "OPEN") === 'OPEN' ? 'open' : 'closed'}`;
+            syncStatusUI();
           }
         });
     }
 
-    function saveFrameUrl() {
-      const url = document.getElementById('frameUrlInput').value.trim();
-      fetch(`${APPS_SCRIPT_URL}?action=updateSettings&key=ACTIVE_FRAME_URL&value=${encodeURIComponent(url)}&admin=${encodeURIComponent(loggedInAdminName)}`)
-        .then(res => res.json())
+    function syncStatusUI() {
+      const povOpen = (systemSettings.POV_STATUS || "OPEN") === "OPEN";
+      const potwOpen = (systemSettings.POTW_STATUS || "OPEN") === "OPEN";
+
+      document.getElementById('povSwitch').checked = povOpen;
+      document.getElementById('potwSwitch').checked = potwOpen;
+
+      document.getElementById('hdrPovDot').className = `status-dot ${povOpen ? 'open' : 'closed'}`;
+      document.getElementById('hdrPovText').innerText = povOpen ? "Open" : "Closed";
+
+      document.getElementById('hdrPotwDot').className = `status-dot ${potwOpen ? 'open' : 'closed'}`;
+      document.getElementById('hdrPotwText').innerText = potwOpen ? "Open" : "Closed";
+    }
+
+    function savePortalSettings() {
+      const btn = document.getElementById('btnSaveSettings');
+      btn.disabled = true;
+      btn.innerText = "Saving...";
+
+      const updates = {
+        ACTIVE_EVENT_NAME: document.getElementById('eventNameInput').value.trim(),
+        ACTIVE_POTW_THEME: document.getElementById('potwThemeInput').value.trim(),
+        ACTIVE_FRAME_URL: document.getElementById('frameUrlInput').value.trim()
+      };
+
+      postApi({ action: "updateSettingsBatch", updates, admin: loggedInAdminName })
         .then(res => {
-          if (res.success) alert("Transparent event frame successfully updated!");
-          else alert("Failed to update frame.");
+          btn.disabled = false;
+          btn.innerText = "Save Changes";
+          if (res.success) {
+            showToast("Portal settings saved");
+            loadSettings();
+          } else {
+            showToast("Error: " + res.error);
+          }
+        })
+        .catch(() => {
+          btn.disabled = false;
+          btn.innerText = "Save Changes";
+          showToast("Connection error while saving");
         });
     }
 
@@ -195,11 +960,33 @@
       const currentVal = systemSettings[key] || "OPEN";
       const newVal = currentVal === "OPEN" ? "CLOSED" : "OPEN";
 
-      fetch(`${APPS_SCRIPT_URL}?action=updateSettings&key=${key}&value=${newVal}&admin=${encodeURIComponent(loggedInAdminName)}`)
-        .then(res => res.json())
+      // Optimistic UI update for snappy app feel
+      systemSettings[key] = newVal;
+      syncStatusUI();
+
+      postApi({ action: "updateSettings", key, value: newVal, admin: loggedInAdminName })
         .then(res => {
-          if (res.success) loadSettings();
+          if (res.success) {
+            const label = key === "POV_STATUS" ? "Live POV" : "Photo of the Week";
+            showToast(`${label} is now ${newVal.toLowerCase()}`);
+          } else {
+            systemSettings[key] = currentVal;
+            syncStatusUI();
+            showToast("Could not update status");
+          }
+        })
+        .catch(() => {
+          systemSettings[key] = currentVal;
+          syncStatusUI();
+          showToast("Network error");
         });
+    }
+
+    function copyPortalLink() {
+      const input = document.getElementById('portalLink');
+      input.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(input.value);
+      showToast("Student portal link copied");
     }
 
     function loadPendingQueue() {
@@ -209,61 +996,140 @@
       fetch(`${APPS_SCRIPT_URL}?action=getPending`)
         .then(res => res.json())
         .then(photos => {
-          if (photos.length === 0) {
-            grid.innerHTML = '<div class="empty-state">✅ All caught up! No pending submissions in staging.</div>';
-            return;
-          }
+          pendingItems = Array.isArray(photos) ? photos : [];
+          renderQueue();
+        })
+        .catch(() => {
+          grid.innerHTML = '<div class="empty-state" style="color:var(--danger);">Failed to fetch pending queue.</div>';
+        });
+    }
 
-          grid.innerHTML = photos.map(p => {
-            const isPotw = p.submissionType === 'PHOTO_OF_THE_WEEK';
-            return `
-              <div class="review-card" id="card-${p.id}">
-                <div class="review-img-wrap">
-                  <img src="${p.url}" alt="Submission" loading="lazy" />
-                  <span class="tag-pill ${isPotw ? 'potw' : ''}">${isPotw ? '🏆 Photo of the Week' : '⚡ Live Event POV'}</span>
-                </div>
-                <div class="review-info">
-                  <div>
-                    <div class="review-caption">${escapeHtml(p.caption || 'No caption')}</div>
-                    <div class="review-meta">
-                      👤 <strong>${escapeHtml(p.sender)}</strong><br>
-                      🏷️ ${escapeHtml(p.eventName)}<br>
-                      ⏱️ ${new Date(p.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
-                    </div>
-                  </div>
-                  <div class="action-row">
-                    <button class="btn-ok" onclick="processReview('${p.id}', 'APPROVE')">✔ OK</button>
-                    <button class="btn-no" onclick="processReview('${p.id}', 'REJECT')">✖ Not OK</button>
-                  </div>
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.getElementById('filterAll').classList.toggle('active', filter === 'ALL');
+      document.getElementById('filterPov').classList.toggle('active', filter === 'EVENT_POV');
+      document.getElementById('filterPotw').classList.toggle('active', filter === 'PHOTO_OF_THE_WEEK');
+      renderQueue();
+    }
+
+    function renderQueue() {
+      const grid = document.getElementById('queueGrid');
+      const povCount = pendingItems.filter(p => p.submissionType !== 'PHOTO_OF_THE_WEEK').length;
+      const potwCount = pendingItems.filter(p => p.submissionType === 'PHOTO_OF_THE_WEEK').length;
+
+      document.getElementById('navQueueCount').innerText = pendingItems.length;
+      document.getElementById('filterAll').innerText = `All (${pendingItems.length})`;
+      document.getElementById('filterPov').innerText = `Live POV (${povCount})`;
+      document.getElementById('filterPotw').innerText = `Photo of the Week (${potwCount})`;
+
+      const filtered = pendingItems.filter(p => {
+        if (activeFilter === 'ALL') return true;
+        return (p.submissionType || 'EVENT_POV') === activeFilter;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">All caught up. No pending submissions in this view.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isPotw = p.submissionType === 'PHOTO_OF_THE_WEEK';
+        const timeStr = p.timestamp
+          ? new Date(p.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : '';
+        const hasCaption = Boolean(String(p.caption || '').trim());
+
+        return `
+          <article class="review-card" id="card-${escapeHtml(p.id)}">
+            <div class="review-img-wrap" onclick="openLightbox('${escapeHtml(p.id)}')">
+              <img src="${escapeHtml(p.url)}" onerror="this.onerror=null; this.src='${escapeHtml(p.fallbackUrl || p.url)}';" alt="Submission" loading="lazy" />
+              <span class="mode-pill ${isPotw ? 'potw' : ''}">${isPotw ? 'Photo of the Week' : 'Live POV'}</span>
+            </div>
+            <div class="review-body">
+              <div>
+                <div class="review-caption ${hasCaption ? '' : 'muted'}">${hasCaption ? escapeHtml(p.caption) : 'No caption provided'}</div>
+                <div class="review-meta">
+                  <strong>${escapeHtml(p.sender)}</strong> &middot; ${escapeHtml(p.eventName)}<br>
+                  ${escapeHtml(timeStr)}
                 </div>
               </div>
-            `;
-          }).join('');
-        })
-        .catch(() => { grid.innerHTML = '<div class="empty-state" style="color:var(--danger);">Failed to fetch pending queue.</div>'; });
+              <div class="decision-row">
+                <button type="button" class="btn-approve" onclick="processReview('${escapeHtml(p.id)}', 'APPROVE')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  OK
+                </button>
+                <button type="button" class="btn-reject" onclick="processReview('${escapeHtml(p.id)}', 'REJECT')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Not OK
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function processReview(subId, decision) {
+      closeLightbox();
       const card = document.getElementById(`card-${subId}`);
       if (card) {
-        card.style.opacity = "0.5";
+        card.style.opacity = "0.45";
         card.querySelectorAll('button').forEach(b => b.disabled = true);
       }
 
-      fetch(`${APPS_SCRIPT_URL}?action=evaluate&id=${encodeURIComponent(subId)}&decision=${encodeURIComponent(decision)}&admin=${encodeURIComponent(loggedInAdminName)}`)
-        .then(res => res.json())
+      postApi({ action: "evaluate", id: subId, decision, admin: loggedInAdminName })
         .then(res => {
           if (res.success) {
-            card.remove();
-            loadPendingQueue();
+            pendingItems = pendingItems.filter(item => item.id !== subId);
+            renderQueue();
+            showToast(decision === 'APPROVE' ? 'Moved to Approved folder' : 'Moved to Rejected folder');
           } else {
-            alert("Error: " + res.error);
+            showToast("Error: " + res.error);
             if (card) {
               card.style.opacity = "1";
               card.querySelectorAll('button').forEach(b => b.disabled = false);
             }
           }
+        })
+        .catch(() => {
+          showToast("Network error while moderating");
+          if (card) {
+            card.style.opacity = "1";
+            card.querySelectorAll('button').forEach(b => b.disabled = false);
+          }
         });
+    }
+
+    function openLightbox(subId) {
+      const item = pendingItems.find(p => String(p.id) === String(subId));
+      if (!item) return;
+
+      const isPotw = item.submissionType === 'PHOTO_OF_THE_WEEK';
+      const timeStr = item.timestamp
+        ? new Date(item.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : '';
+
+      document.getElementById('lightboxImg').src = item.fullUrl || item.url;
+      const badge = document.getElementById('lbModeBadge');
+      badge.innerText = isPotw ? "Photo of the Week" : "Live Event POV";
+      badge.style.color = isPotw ? "var(--potw)" : "var(--accent)";
+
+      document.getElementById('lbCaption').innerText = item.caption || "No caption provided";
+      document.getElementById('lbMeta').innerHTML = `
+        <strong>Credit:</strong> ${escapeHtml(item.sender)}<br>
+        <strong>Event / Theme:</strong> ${escapeHtml(item.eventName)}<br>
+        <strong>Submitted:</strong> ${escapeHtml(timeStr)}<br>
+        <strong>ID:</strong> ${escapeHtml(item.id)}
+      `;
+
+      document.getElementById('lbApproveBtn').onclick = () => processReview(item.id, 'APPROVE');
+      document.getElementById('lbRejectBtn').onclick = () => processReview(item.id, 'REJECT');
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.getElementById('lightboxImg').src = "";
     }
 
     function openApprovedFolder() {
@@ -271,12 +1137,19 @@
         .then(res => res.json())
         .then(res => {
           if (res.success && res.url) window.open(res.url, '_blank');
-          else alert("Could not retrieve folder URL: " + res.error);
+          else showToast("Could not open folder: " + res.error);
         });
     }
 
     function escapeHtml(text) {
-      return text ? String(text).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">") : "";
+      return text
+        ? String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;")
+        : "";
     }
   </script>
 </body>

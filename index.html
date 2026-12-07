@@ -3,174 +3,1138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>LCC Infomedia - Submission Portal</title>
+  <title>LCC Infomedia — Photo Portal</title>
   <style>
     :root {
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --potw-accent: #8b5cf6;
-      --success: #16a34a;
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --hairline: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+
+      /* Institutional & Editorial Accents */
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --potw: #b45309;
+      --potw-hover: #92400e;
+      --potw-soft: #fffbeb;
+      --live-dot: #dc2626;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; min-height: 100vh; }
 
-    .container { width: 100%; max-width: 480px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: flex; flex-direction: column; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
 
-    .header { background: #020617; padding: 20px; text-align: center; border-bottom: 2px dashed var(--border); }
-    .header h2 { font-size: 19px; color: #fff; font-weight: 800; letter-spacing: 0.02em; }
-    .header p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    .mode-tabs { display: flex; background: #0f172a; padding: 6px; gap: 6px; border-bottom: 1px solid var(--border); }
-    .mode-btn { flex: 1; padding: 10px 8px; border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 11.5px; border-radius: 8px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; justify-content: center; gap: 4px; }
-    .mode-btn.active.pov { background: var(--primary); color: #fff; }
-    .mode-btn.active.potw { background: var(--potw-accent); color: #fff; }
-    .mode-btn.hidden-tab { display: none !important; }
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      align-self: flex-start;
+    }
 
-    .body { padding: 20px; flex: 1; overflow-y: auto; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
-    input[type="text"], textarea { width: 100%; padding: 12px; background: #0f172a; border: 1.5px solid var(--border); border-radius: 8px; color: #fff; font-size: 14px; outline: none; transition: border-color 0.2s; }
-    input[type="text"]:focus, textarea:focus { border-color: var(--primary); }
+    /* Top App Bar */
+    .topbar {
+      padding: 16px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-    .viewfinder { position: relative; width: 100%; height: 380px; background: #000; border-radius: 12px; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(75px, 1fr)); gap: 8px; width: 100%; height: 100%; padding: 10px; overflow-y: auto; align-content: start; }
-    .preview-thumb { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; border: 1px solid #475569; background: #000; }
-    .preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .frame-overlay { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background-size: cover; background-position: center; background-repeat: no-repeat; }
-    .frame-badge { background: var(--primary); color: white; font-size: 9px; font-weight: 900; padding: 3px 8px; border-radius: 4px; align-self: flex-start; letter-spacing: 0.1em; }
-    .frame-footer { font-size: 10px; color: #fff; font-weight: bold; text-shadow: 0 1px 3px rgba(0,0,0,0.9); text-align: right; }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
 
-    .action-button-row { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-action-trigger { flex: 1; background: #334155; color: #fff; border: none; padding: 10px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-align: center; }
-    .btn-action-trigger:hover { background: #475569; }
+    .brand-text h1 {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
 
-    .checkbox-group { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 13px; color: var(--text-muted); cursor: pointer; }
-    .checkbox-group input { width: 16px; height: 16px; accent-color: var(--primary); }
+    .brand-text p {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
 
-    .btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 14px; font-weight: bold; border-radius: 10px; font-size: 15px; cursor: pointer; transition: background 0.2s; }
-    .btn.potw { background: var(--potw-accent); }
-    .btn:hover { opacity: 0.9; }
-    .btn:disabled { background: #475569; cursor: not-allowed; }
-    #statusMsg { margin-top: 14px; text-align: center; font-size: 13.5px; font-weight: 700; }
+    .step-indicator {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
-    .modal-card { background: #1e293b; border: 1px solid var(--border); border-radius: 12px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-    .modal-card h3 { color: #f8fafc; font-size: 18px; margin-bottom: 10px; }
-    .modal-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; }
+    /* Segmented Mode Switcher */
+    .segmented-wrap {
+      padding: 0 18px 12px;
+    }
+
+    .segmented {
+      display: flex;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .seg-btn.active.pov { color: var(--accent); }
+    .seg-btn.active.potw { color: var(--potw); }
+    .seg-btn.hidden-tab { display: none !important; }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--live-dot);
+      display: inline-block;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 4px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Active Event / Theme Pill Bar (Default Effect + Tesler's Law) */
+    .context-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .context-bar.potw {
+      background: var(--potw-soft);
+      color: var(--potw);
+    }
+
+    .context-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .context-label strong {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .context-edit-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.78;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .context-edit-btn:hover { opacity: 1; background: rgba(0, 0, 0, 0.05); }
+
+    .context-editor {
+      display: none;
+      margin-top: -6px;
+    }
+
+    .context-editor.open { display: block; }
+
+    /* Full-Bleed Viewfinder */
+    .viewfinder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 440px;
+      background: #14171c;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .vf-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vf-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      gap: 10px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+      color: var(--ink-secondary);
+      border: 1.5px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      z-index: 1;
+    }
+
+    .vf-empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .vf-empty h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .vf-empty p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      max-width: 240px;
+      line-height: 1.45;
+    }
+
+    .vf-media {
+      object-fit: cover;
+      object-position: center;
+      display: none;
+      z-index: 2;
+      background: #111315;
+    }
+
+    .vf-media.mirrored { transform: scaleX(-1); }
+
+    /* Subtle Shutter Flash */
+    .shutter-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+      transition: opacity 0.14s ease-out;
+    }
+
+    .shutter-flash.flash { opacity: 0.85; transition: none; }
+
+    /* Event Frame Overlay */
+    .frame-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .frame-tag {
+      align-self: flex-start;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .frame-overlay.has-custom-frame .frame-tag { display: none; }
+
+    /* Camera Status / Double-Tap Toast */
+    .cam-toast {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      z-index: 8;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cam-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Native-Style Live Camera HUD */
+    .cam-hud {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 18px 18px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.62), transparent);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 7;
+    }
+
+    .cam-hud.active { display: flex; }
+
+    .hud-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .hud-circle-btn:active { transform: scale(0.92); }
+
+    .shutter-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: transparent;
+      border: 3px solid #ffffff;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+
+    .shutter-btn::after {
+      content: "";
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.1s ease;
+    }
+
+    .shutter-btn:active { transform: scale(0.94); }
+    .shutter-btn:active::after { transform: scale(0.88); }
+
+    /* Floating Preview Action Pills (when a photo is captured/selected) */
+    .preview-top-actions {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 7;
+      display: none;
+      gap: 8px;
+    }
+
+    .preview-top-actions.active { display: flex; }
+
+    .preview-pill-btn {
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Capture / Gallery Action Bar */
+    .capture-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .action-btn:hover { background: var(--surface-subtle); }
+    .action-btn:active { transform: scale(0.98); }
+
+    .action-btn.primary-soft {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .action-btn.primary-soft:hover { background: #1e293b; }
+
+    /* Filmstrip (Progressive Disclosure: only shown for 2+ shots) */
+    .filmstrip-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .filmstrip-wrap.visible { display: flex; }
+
+    .filmstrip-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .text-link-danger {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filmstrip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .film-thumb {
+      position: relative;
+      flex: 0 0 56px;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: #111;
+      transition: border-color 0.15s ease;
+    }
+
+    .film-thumb.active { border-color: var(--accent); }
+    .film-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .film-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Details Drawer (Progressive Disclosure: revealed once photo exists) */
+    .details-section {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    .details-section.visible { display: flex; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field label span {
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    textarea.input { resize: none; line-height: 1.45; }
+
+    /* Attribution Toggle Row */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .switch-copy {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .switch-copy strong { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .switch-copy small { font-size: 11.5px; color: var(--ink-muted); }
+
+    .ios-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .ios-switch input:checked + .ios-slider { background: var(--ink); }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(18px); }
+
+    /* Primary Submit Button (Von Restorff Effect) */
+    .btn-submit {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn-submit:hover { background: var(--accent-hover); }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit.potw { background: var(--potw); }
+    .btn-submit.potw:hover { background: var(--potw-hover); }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Progress Bar (Goal-Gradient Effect) */
+    .progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-wrap.active { display: flex; }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .error-banner {
+      display: none;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .error-banner.visible { display: block; }
+
+    /* Receipt Screen (Peak-End Rule) */
+    .receipt-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 28px 18px 24px;
+      gap: 14px;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .receipt-view.visible { display: flex; }
+
+    .receipt-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .receipt-view h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .receipt-view p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      max-width: 300px;
+    }
+
+    .receipt-card {
+      width: 100%;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .receipt-card img {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .receipt-meta { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.45; }
+    .receipt-meta strong { display: block; color: var(--ink); font-size: 13.5px; }
+
+    /* Closed Portal View */
+    .closed-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 44px 24px;
+      gap: 10px;
+    }
+
+    .closed-view.visible { display: flex; }
+    .closed-view h2 { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .closed-view p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; max-width: 280px; }
+
+    /* Privacy Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-sheet h3 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .modal-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .modal-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
+  <!-- Data Privacy & Content Agreement -->
   <div id="privacyModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3>🛡️ Data Privacy & Content Agreement</h3>
-      <p>By submitting photos to the Infomedia Portal, you agree that:</p>
-      <p style="margin-left: 10px;">
-        1. Submitted media is intended strictly for official campus publications and challenges.<br>
-        2. You own the rights to the snapshots and warrant they contain no inappropriate content.<br>
-        3. The media team holds the right to filter, frame, or archive submissions before publication.
-      </p>
-      <button class="btn" onclick="acceptPrivacy()">I Agree & Proceed</button>
+    <div class="modal-sheet">
+      <div class="modal-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <h3>Media Submission Guidelines</h3>
+        <p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">Before sharing photos with LCC Infomedia, please review:</p>
+      </div>
+      <ul class="modal-list">
+        <li>Submitted photos are used exclusively for official La Consolacion College – Bais City publications and weekly features.</li>
+        <li>You confirm these photos are your own and contain appropriate campus content.</li>
+        <li>The Infomedia team reviews, frames, and curates entries prior to publishing.</li>
+      </ul>
+      <button type="button" class="btn-submit" onclick="acceptPrivacy()">Agree &amp; Continue</button>
     </div>
   </div>
 
-  <div class="container">
-    <div class="header">
-      <h2>📸 LCC INFOMEDIA PORTAL</h2>
-      <p id="systemNotice">Submit for Live Events or Weekly Challenges</p>
-    </div>
-
-    <div class="mode-tabs" id="modeTabsContainer">
-      <button class="mode-btn active pov" id="btnPov" onclick="switchMode('EVENT_POV')">⚡ Live Event POV</button>
-      <button class="mode-btn potw" id="btnPotw" onclick="switchMode('PHOTO_OF_THE_WEEK')">🏆 Photo of the Week</button>
-    </div>
-
-    <div class="body">
-      <form id="uploadForm" onsubmit="submitBatchSnapshots(event)">
-        <div class="form-group">
-          <label id="nameLabel">Event Name & Tag</label>
-          <input type="text" id="eventOrChallengeName" value="Campus Event 2026" required />
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img id="portalLogo" class="brand-logo" src="logo.png" alt="LCC Infomedia" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <h1>LCC Infomedia</h1>
+          <p>Campus Photo Portal</p>
         </div>
+      </div>
+      <span id="stepIndicator" class="step-indicator">Step 1 of 2</span>
+    </header>
 
-        <div class="form-group">
-          <label>Capture or Upload Snapshots</label>
-          <div class="viewfinder" id="viewfinderContainer">
-            <video id="cameraStream" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
-            <span id="placeholderText" style="color: var(--text-muted); font-size: 13px; text-align: center; position: relative; z-index: 2; padding: 20px;">📷 Tap 'Start Camera' or 'Gallery Upload' below</span>
-            <div id="previewGrid" class="preview-grid"></div>
-            <div id="eventFrame" class="frame-overlay">
-              <span class="frame-badge" id="badgeText">LIVE POV</span>
-              <span id="frameCaptionText" class="frame-footer">#EventPOV</span>
-            </div>
+    <!-- Mode Switcher -->
+    <div class="segmented-wrap" id="modeTabsContainer">
+      <div class="segmented" role="tablist">
+        <button type="button" class="seg-btn active pov" id="btnPov" onclick="switchMode('EVENT_POV')">
+          <span class="live-dot"></span> Live Event POV
+        </button>
+        <button type="button" class="seg-btn potw" id="btnPotw" onclick="switchMode('PHOTO_OF_THE_WEEK')">
+          Photo of the Week
+        </button>
+      </div>
+    </div>
+
+    <!-- Closed State -->
+    <section id="closedView" class="closed-view">
+      <div class="vf-empty-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h2>Submissions are closed</h2>
+      <p>Both Live Event POV and Photo of the Week are currently paused. Check back during the next campus event or weekly theme.</p>
+    </section>
+
+    <!-- Receipt Screen (Peak-End Rule) -->
+    <section id="receiptView" class="receipt-view">
+      <div class="receipt-badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div>
+        <h2>Submitted for Review</h2>
+        <p id="receiptSubtext">Your photo has been received by the LCC Infomedia team.</p>
+      </div>
+      <div class="receipt-card">
+        <img id="receiptThumb" src="" alt="Submitted photo" />
+        <div class="receipt-meta">
+          <strong id="receiptTitle">Campus Event 2026</strong>
+          <span id="receiptDetails">1 photo · Sent just now</span>
+        </div>
+      </div>
+      <button type="button" class="action-btn primary-soft" style="width:100%;" onclick="startNewSubmission()">Submit Another Photo</button>
+    </section>
+
+    <!-- Main Form Workspace -->
+    <form id="uploadForm" class="content" onsubmit="submitBatchSnapshots(event)">
+      <!-- Active Event / Theme Display (Default Effect) -->
+      <div id="contextBar" class="context-bar">
+        <div class="context-label">
+          <span id="contextPrefix">Event:</span>
+          <strong id="contextDisplay">Campus Event 2026</strong>
+        </div>
+        <button type="button" class="context-edit-btn" onclick="toggleContextEditor()">Edit</button>
+      </div>
+
+      <div id="contextEditor" class="context-editor field">
+        <input type="text" id="eventOrChallengeName" class="input" value="Campus Event 2026" oninput="syncContextDisplay(this.value)" required />
+      </div>
+
+      <!-- Full-Size Viewfinder -->
+      <div class="viewfinder" id="viewfinderContainer" onpointerup="handleViewfinderTap(event)">
+        <div id="emptyState" class="vf-layer vf-empty">
+          <div class="vf-empty-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           </div>
+          <h3>Capture or upload a moment</h3>
+          <p>Use the live camera or pick photos from your gallery. Double-tap the camera to flip lenses.</p>
+        </div>
 
-          <div class="action-button-row">
-            <button type="button" class="btn-action-trigger" id="btnToggleCam" onclick="toggleLiveCamera()">📹 Start Camera</button>
-            <button type="button" class="btn-action-trigger" id="btnSnap" onclick="takeSnapshot()" style="display:none; background: var(--success);">📸 Capture Frame</button>
-            <button type="button" class="btn-action-trigger" onclick="document.getElementById('imageFiles').click()">📁 Gallery Upload</button>
+        <!-- Captured / Selected Full-Size Image (Never Shrinks!) -->
+        <img id="heroPreview" class="vf-layer vf-media" alt="Selected photo preview" />
+
+        <!-- Live Video Feed -->
+        <video id="cameraStream" class="vf-layer vf-media" autoplay playsinline muted></video>
+
+        <!-- Event Frame Overlay (Live POV only) -->
+        <div id="eventFrame" class="frame-overlay">
+          <span class="frame-tag"><span class="live-dot"></span> LIVE POV</span>
+        </div>
+
+        <!-- Subtle Camera Flip / Hint Toast -->
+        <div id="camToast" class="cam-toast">Double-tap to switch camera</div>
+
+        <!-- Top-Right Preview Remove Pill -->
+        <div id="previewTopActions" class="preview-top-actions">
+          <button type="button" class="preview-pill-btn" onclick="removeCurrentPhoto()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Remove
+          </button>
+        </div>
+
+        <!-- Native-Feel Camera HUD -->
+        <div id="camHud" class="cam-hud">
+          <button type="button" class="hud-circle-btn" onclick="closeCamera()" aria-label="Close camera">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <button type="button" class="shutter-btn" onclick="takeSnapshot()" aria-label="Take photo"></button>
+          <button type="button" class="hud-circle-btn" onclick="flipCamera()" aria-label="Flip camera">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          </button>
+        </div>
+
+        <!-- Shutter Flash Layer -->
+        <div id="shutterFlash" class="shutter-flash"></div>
+      </div>
+
+      <!-- Primary Camera & Gallery Triggers -->
+      <div class="capture-actions" id="captureActions">
+        <button type="button" class="action-btn primary-soft" id="btnOpenCamera" onclick="startLiveCamera(currentFacingMode)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span id="btnCamText">Open Camera</span>
+        </button>
+        <button type="button" class="action-btn" onclick="document.getElementById('imageFiles').click()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span id="btnGalleryText">Gallery</span>
+        </button>
+      </div>
+
+      <!-- Hidden File Inputs -->
+      <input type="file" id="imageFiles" accept="image/*" multiple style="display:none;" onchange="handleFileSelection(event)" />
+      <input type="file" id="nativeCamInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFileSelection(event)" />
+
+      <!-- Filmstrip (Only visible when 2+ photos are queued) -->
+      <div id="filmstripWrap" class="filmstrip-wrap">
+        <div class="filmstrip-meta">
+          <span id="filmCountLabel">2 photos selected</span>
+          <button type="button" class="text-link-danger" onclick="clearAllImages()">Clear all</button>
+        </div>
+        <div id="filmstrip" class="filmstrip"></div>
+      </div>
+
+      <!-- Step 2: Details & Submit (Progressive Disclosure) -->
+      <div id="detailsSection" class="details-section">
+        <div class="field">
+          <label for="caption">Caption <span>(optional)</span></label>
+          <textarea id="caption" class="input" rows="2" placeholder="Add a short story or moment behind this shot..."></textarea>
+        </div>
+
+        <label class="switch-row" for="isAnonymous">
+          <div class="switch-copy">
+            <strong>Submit anonymously</strong>
+            <small>Hide your name when featured</small>
           </div>
-          <input type="file" id="imageFiles" accept="image/*" multiple style="display:none;" onchange="previewAndCompressImages(event)" />
+          <span class="ios-switch">
+            <input type="checkbox" id="isAnonymous" onchange="toggleAnonymous()" />
+            <span class="ios-slider"></span>
+          </span>
+        </label>
+
+        <div class="field" id="senderGroup">
+          <label for="senderName">Photo Credit <span>(name, strand, or course)</span></label>
+          <input type="text" id="senderName" class="input" placeholder="e.g. Juan Dela Cruz, BSIT-3" />
         </div>
 
-        <div class="form-group">
-          <label>Caption / Story</label>
-          <textarea id="caption" rows="2" placeholder="Tell us about your shot..." oninput="updateFrameCaption(this.value)"></textarea>
+        <div id="errorBanner" class="error-banner"></div>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <div id="progressLabel" class="progress-label">Uploading...</div>
         </div>
 
-        <div class="checkbox-group" onclick="toggleAnonymous()">
-          <input type="checkbox" id="isAnonymous" onchange="toggleAnonymous()" />
-          <label for="isAnonymous" style="margin:0; text-transform:none; cursor:pointer;">Submit anonymously (Hide my name)</label>
-        </div>
-
-        <div class="form-group" id="senderGroup">
-          <label>Your Name / Student ID (Optional)</label>
-          <input type="text" id="senderName" placeholder="e.g. Juan Dela Cruz (BSIT-3)" />
-        </div>
-
-        <button type="submit" id="submitBtn" class="btn" disabled>🚀 Upload Batch</button>
-      </form>
-      <div id="statusMsg"></div>
-    </div>
-  </div>
+        <button type="submit" id="submitBtn" class="btn-submit">Submit Photo</button>
+      </div>
+    </form>
+  </main>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhtlzVkpgssG0lMrZY0VD_u85Czif_aaRjUXZSvcorfWw0hJNBqdnyzTWggC6MuajR/exec";
 
     let currentMode = "EVENT_POV";
     let processedImages = [];
-    let privacyAccepted = false;
+    let selectedIndex = -1;
+    let privacyAccepted = sessionStorage.getItem("lcc_privacy_ok") === "1";
     let mediaStream = null;
-    let systemSettings = { POV_STATUS: "OPEN", POTW_STATUS: "OPEN", ACTIVE_FRAME_URL: "" };
+    let currentFacingMode = "environment";
+    let isSwitchingCamera = false;
+    let lastVfTap = 0;
+    let toastTimer = null;
+
+    let systemSettings = {
+      POV_STATUS: "OPEN",
+      POTW_STATUS: "OPEN",
+      ACTIVE_FRAME_URL: "",
+      ACTIVE_FRAME_RENDER_URL: "",
+      ACTIVE_EVENT_NAME: "Campus Event 2026",
+      ACTIVE_POTW_THEME: "Photo of the Week Challenge"
+    };
 
     document.addEventListener("DOMContentLoaded", () => {
+      if (privacyAccepted) {
+        document.getElementById('privacyModal').classList.add('hidden');
+      }
       fetchSettings();
     });
+
+    function acceptPrivacy() {
+      privacyAccepted = true;
+      sessionStorage.setItem("lcc_privacy_ok", "1");
+      document.getElementById('privacyModal').classList.add('hidden');
+    }
 
     function fetchSettings() {
       fetch(`${APPS_SCRIPT_URL}?action=getSettings`)
         .then(res => res.json())
         .then(res => {
           if (res.success && res.settings) {
-            systemSettings = res.settings;
-            applyTabVisibilityAndStatus();
-            if (systemSettings.ACTIVE_FRAME_URL) {
-              document.getElementById('eventFrame').style.backgroundImage = `url('${systemSettings.ACTIVE_FRAME_URL}')`;
+            systemSettings = Object.assign(systemSettings, res.settings);
+            const frameEl = document.getElementById('eventFrame');
+            const frameUrl = systemSettings.ACTIVE_FRAME_RENDER_URL || systemSettings.ACTIVE_FRAME_URL;
+            if (frameUrl) {
+              frameEl.style.backgroundImage = `url('${frameUrl}')`;
+              frameEl.classList.add('has-custom-frame');
+            } else {
+              frameEl.style.backgroundImage = "";
+              frameEl.classList.remove('has-custom-frame');
             }
+            applyPortalStatus();
+            updateModeUI();
           }
-        }).catch(() => {});
+        })
+        .catch(() => {});
     }
 
-    function applyTabVisibilityAndStatus() {
+    function applyPortalStatus() {
       const btnPov = document.getElementById('btnPov');
       const btnPotw = document.getElementById('btnPotw');
-      const notice = document.getElementById('systemNotice');
+      const tabsWrap = document.getElementById('modeTabsContainer');
+      const form = document.getElementById('uploadForm');
+      const closedView = document.getElementById('closedView');
+      const stepPill = document.getElementById('stepIndicator');
 
       const isPovClosed = systemSettings.POV_STATUS === "CLOSED";
       const isPotwClosed = systemSettings.POTW_STATUS === "CLOSED";
@@ -179,134 +1143,241 @@
       btnPotw.classList.toggle('hidden-tab', isPotwClosed);
 
       if (isPovClosed && isPotwClosed) {
-        notice.innerText = "⚠️ All submission portals are currently CLOSED.";
-        document.getElementById('submitBtn').disabled = true;
+        tabsWrap.classList.add('hidden');
+        form.classList.add('hidden');
+        closedView.classList.add('visible');
+        stepPill.innerText = "Closed";
+        closeCamera();
         return;
       }
 
-      if (currentMode === 'EVENT_POV' && isPovClosed && !isPotwClosed) {
-        switchMode('PHOTO_OF_THE_WEEK');
-      } else if (currentMode === 'PHOTO_OF_THE_WEEK' && isPotwClosed && !isPovClosed) {
-        switchMode('EVENT_POV');
-      } else {
-        notice.innerText = "Submit for Live Events or Weekly Challenges";
+      tabsWrap.classList.remove('hidden');
+      closedView.classList.remove('visible');
+      if (!document.getElementById('receiptView').classList.contains('visible')) {
+        form.classList.remove('hidden');
       }
-    }
 
-    function acceptPrivacy() {
-      privacyAccepted = true;
-      document.getElementById('privacyModal').classList.add('hidden');
+      if (currentMode === 'EVENT_POV' && isPovClosed) {
+        currentMode = 'PHOTO_OF_THE_WEEK';
+      } else if (currentMode === 'PHOTO_OF_THE_WEEK' && isPotwClosed) {
+        currentMode = 'EVENT_POV';
+      }
     }
 
     function switchMode(mode) {
       currentMode = mode;
+      updateModeUI();
+    }
+
+    function updateModeUI() {
       const btnPov = document.getElementById('btnPov');
       const btnPotw = document.getElementById('btnPotw');
-      const nameLabel = document.getElementById('nameLabel');
-      const fieldInput = document.getElementById('eventOrChallengeName');
+      const contextBar = document.getElementById('contextBar');
+      const contextPrefix = document.getElementById('contextPrefix');
+      const input = document.getElementById('eventOrChallengeName');
       const frame = document.getElementById('eventFrame');
       const submitBtn = document.getElementById('submitBtn');
+      const progressFill = document.getElementById('progressFill');
 
-      if (mode === 'EVENT_POV') {
-        btnPov.className = "mode-btn active pov";
-        btnPotw.className = "mode-btn potw";
-        nameLabel.innerText = "Event Name & Tag";
-        fieldInput.value = "Campus Event 2026";
+      const isPovClosed = systemSettings.POV_STATUS === "CLOSED";
+      const isPotwClosed = systemSettings.POTW_STATUS === "CLOSED";
+
+      if (currentMode === 'EVENT_POV') {
+        btnPov.className = `seg-btn active pov${isPovClosed ? ' hidden-tab' : ''}`;
+        btnPotw.className = `seg-btn potw${isPotwClosed ? ' hidden-tab' : ''}`;
+        contextBar.classList.remove('potw');
+        contextPrefix.innerText = "Event:";
+        input.value = systemSettings.ACTIVE_EVENT_NAME || "Campus Event 2026";
         frame.style.display = "flex";
-        submitBtn.className = "btn";
+        submitBtn.classList.remove('potw');
+        progressFill.style.background = "var(--accent)";
       } else {
-        btnPotw.className = "mode-btn active potw";
-        btnPov.className = "mode-btn pov";
-        nameLabel.innerText = "Challenge Theme / Week";
-        fieldInput.value = "Photo of the Week Challenge";
+        btnPotw.className = `seg-btn active potw${isPotwClosed ? ' hidden-tab' : ''}`;
+        btnPov.className = `seg-btn pov${isPovClosed ? ' hidden-tab' : ''}`;
+        contextBar.classList.add('potw');
+        contextPrefix.innerText = "Theme:";
+        input.value = systemSettings.ACTIVE_POTW_THEME || "Photo of the Week Challenge";
         frame.style.display = "none";
-        submitBtn.className = "btn potw";
+        submitBtn.classList.add('potw');
+        progressFill.style.background = "var(--potw)";
       }
-      applyTabVisibilityAndStatus();
+
+      syncContextDisplay(input.value);
     }
 
-    async function toggleLiveCamera() {
-      const videoEl = document.getElementById('cameraStream');
-      const placeholder = document.getElementById('placeholderText');
-      const btnCam = document.getElementById('btnToggleCam');
-      const btnSnap = document.getElementById('btnSnap');
+    function toggleContextEditor() {
+      const editor = document.getElementById('contextEditor');
+      const isOpen = editor.classList.toggle('open');
+      if (isOpen) document.getElementById('eventOrChallengeName').focus();
+    }
 
-      if (!mediaStream) {
-        try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: "environment" } },
-            audio: false
-          });
-          videoEl.srcObject = mediaStream;
-          videoEl.style.display = 'block';
-          placeholder.style.display = 'none';
-          btnCam.innerText = "🛑 Stop Camera";
-          btnSnap.style.display = 'block';
-        } catch (err) {
-          alert("Could not access device camera. Please allow camera permission or use 'Gallery Upload'.");
-        }
+    function syncContextDisplay(val) {
+      document.getElementById('contextDisplay').innerText = val.trim() || "Untitled";
+    }
+
+    /* ---------------- Camera & Double-Tap Flip ---------------- */
+    function showCamToast(text, duration = 1800) {
+      const toast = document.getElementById('camToast');
+      toast.innerText = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    function handleViewfinderTap(e) {
+      if (!mediaStream || isSwitchingCamera) return;
+      if (e.target.closest('.cam-hud') || e.target.closest('button')) return;
+
+      const now = Date.now();
+      const delta = now - lastVfTap;
+      if (delta > 40 && delta < 320) {
+        lastVfTap = 0;
+        e.preventDefault();
+        flipCamera();
       } else {
-        stopLiveCamera();
+        lastVfTap = now;
       }
     }
 
-    function stopLiveCamera() {
+    async function startLiveCamera(facingMode, isFlip = false) {
+      if (isSwitchingCamera) return;
+      isSwitchingCamera = true;
+      hideError();
+
+      const videoEl = document.getElementById('cameraStream');
+      const heroEl = document.getElementById('heroPreview');
+      const emptyEl = document.getElementById('emptyState');
+      const camHud = document.getElementById('camHud');
+      const previewActions = document.getElementById('previewTopActions');
+      const captureBar = document.getElementById('captureActions');
+
+      stopStreamTracks();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        isSwitchingCamera = false;
+        document.getElementById('nativeCamInput').click();
+        return;
+      }
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 1600 } },
+          audio: false
+        });
+        videoEl.srcObject = mediaStream;
+        await videoEl.play();
+
+        videoEl.classList.toggle('mirrored', facingMode === 'user');
+        videoEl.style.display = 'block';
+        heroEl.style.display = 'none';
+        emptyEl.style.display = 'none';
+        previewActions.classList.remove('active');
+        camHud.classList.add('active');
+        captureBar.style.display = 'none';
+
+        showCamToast(
+          isFlip
+            ? (facingMode === 'user' ? "Front camera" : "Back camera")
+            : "Double-tap to flip camera",
+          isFlip ? 1200 : 2400
+        );
+      } catch (err) {
+        document.getElementById('nativeCamInput').click();
+      } finally {
+        isSwitchingCamera = false;
+      }
+    }
+
+    async function flipCamera() {
+      if (!mediaStream || isSwitchingCamera) return;
+      currentFacingMode = (currentFacingMode === "environment") ? "user" : "environment";
+      await startLiveCamera(currentFacingMode, true);
+    }
+
+    function stopStreamTracks() {
       if (mediaStream) {
         mediaStream.getTracks().forEach(track => track.stop());
         mediaStream = null;
       }
       const videoEl = document.getElementById('cameraStream');
-      const btnCam = document.getElementById('btnToggleCam');
-      const btnSnap = document.getElementById('btnSnap');
+      videoEl.srcObject = null;
       videoEl.style.display = 'none';
-      btnCam.innerText = "📹 Start Camera";
-      btnSnap.style.display = 'none';
+    }
+
+    function closeCamera() {
+      stopStreamTracks();
+      document.getElementById('camHud').classList.remove('active');
+      document.getElementById('captureActions').style.display = 'grid';
+      renderPreviewState();
     }
 
     function takeSnapshot() {
       const videoEl = document.getElementById('cameraStream');
-      if (!mediaStream) return;
+      if (!mediaStream || !videoEl.videoWidth) return;
+
+      // Subtle tactile shutter flash
+      const flash = document.getElementById('shutterFlash');
+      flash.classList.add('flash');
+      requestAnimationFrame(() => setTimeout(() => flash.classList.remove('flash'), 30));
+
+      const MAX_SIZE = 1280;
+      let width = videoEl.videoWidth;
+      let height = videoEl.videoHeight;
+
+      if (width > height && width > MAX_SIZE) {
+        height = Math.round(height * (MAX_SIZE / width));
+        width = MAX_SIZE;
+      } else if (height >= width && height > MAX_SIZE) {
+        width = Math.round(width * (MAX_SIZE / height));
+        height = MAX_SIZE;
+      }
 
       const canvas = document.createElement('canvas');
-      canvas.width = videoEl.videoWidth || 1200;
-      canvas.height = videoEl.videoHeight || 1200;
+      canvas.width = width;
+      canvas.height = height;
       const ctx = canvas.getContext('2d');
-      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
 
-      const compressedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+      if (currentFacingMode === "user") {
+        ctx.translate(width, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(videoEl, 0, 0, width, height);
+
+      const compressedBase64 = canvas.toDataURL('image/jpeg', 0.84);
       processedImages.push(compressedBase64);
+      selectedIndex = processedImages.length - 1;
 
-      const grid = document.getElementById('previewGrid');
-      grid.innerHTML += `<div class="preview-thumb"><img src="${compressedBase64}" alt="Snapshot" /></div>`;
+      // Paint full-size preview immediately BEFORE stopping camera so there is zero shrink or jump
+      const heroEl = document.getElementById('heroPreview');
+      heroEl.src = compressedBase64;
+      heroEl.style.display = 'block';
 
-      stopLiveCamera();
-      document.getElementById('submitBtn').disabled = false;
-      document.getElementById('submitBtn').innerText = `🚀 Send ${processedImages.length} Snapshot(s)`;
+      closeCamera();
     }
 
-    function previewAndCompressImages(e) {
-      const files = Array.from(e.target.files);
+    function handleFileSelection(e) {
+      const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
 
-      stopLiveCamera();
-      const grid = document.getElementById('previewGrid');
-      document.getElementById('placeholderText').style.display = 'none';
+      hideError();
+      stopStreamTracks();
+      document.getElementById('camHud').classList.remove('active');
+      document.getElementById('captureActions').style.display = 'grid';
 
       files.forEach(file => {
         const reader = new FileReader();
         reader.onload = function(event) {
           const img = new Image();
-          img.src = event.target.result;
           img.onload = function() {
             const canvas = document.createElement('canvas');
-            const MAX_SIZE = 1200;
+            const MAX_SIZE = 1280;
             let width = img.width;
             let height = img.height;
 
             if (width > height) {
-              if (width > MAX_SIZE) { height *= MAX_SIZE / width; width = MAX_SIZE; }
+              if (width > MAX_SIZE) { height = Math.round(height * (MAX_SIZE / width)); width = MAX_SIZE; }
             } else {
-              if (height > MAX_SIZE) { width *= MAX_SIZE / height; height = MAX_SIZE; }
+              if (height > MAX_SIZE) { width = Math.round(width * (MAX_SIZE / height)); height = MAX_SIZE; }
             }
 
             canvas.width = width;
@@ -314,76 +1385,219 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
 
-            const compressedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+            const compressedBase64 = canvas.toDataURL('image/jpeg', 0.84);
             processedImages.push(compressedBase64);
-
-            grid.innerHTML += `<div class="preview-thumb"><img src="${compressedBase64}" alt="Preview" /></div>`;
-            document.getElementById('submitBtn').disabled = false;
-            document.getElementById('submitBtn').innerText = `🚀 Send ${processedImages.length} Snapshot(s)`;
+            selectedIndex = processedImages.length - 1;
+            renderPreviewState();
           };
+          img.src = event.target.result;
         };
         reader.readAsDataURL(file);
       });
+
+      e.target.value = "";
     }
 
-    function updateFrameCaption(val) {
-      document.getElementById('frameCaptionText').innerText = val ? val.substring(0, 30) + '...' : '#EventPOV';
+    function renderPreviewState() {
+      const heroEl = document.getElementById('heroPreview');
+      const emptyEl = document.getElementById('emptyState');
+      const previewActions = document.getElementById('previewTopActions');
+      const filmWrap = document.getElementById('filmstripWrap');
+      const filmstrip = document.getElementById('filmstrip');
+      const filmCount = document.getElementById('filmCountLabel');
+      const details = document.getElementById('detailsSection');
+      const submitBtn = document.getElementById('submitBtn');
+      const stepPill = document.getElementById('stepIndicator');
+      const btnCamText = document.getElementById('btnCamText');
+      const btnGalleryText = document.getElementById('btnGalleryText');
+
+      if (processedImages.length === 0) {
+        selectedIndex = -1;
+        heroEl.style.display = 'none';
+        heroEl.src = '';
+        if (!mediaStream) emptyEl.style.display = 'flex';
+        previewActions.classList.remove('active');
+        filmWrap.classList.remove('visible');
+        details.classList.remove('visible');
+        stepPill.innerText = "Step 1 of 2";
+        btnCamText.innerText = "Open Camera";
+        btnGalleryText.innerText = "Gallery";
+        return;
+      }
+
+      if (selectedIndex < 0 || selectedIndex >= processedImages.length) {
+        selectedIndex = processedImages.length - 1;
+      }
+
+      if (!mediaStream) {
+        emptyEl.style.display = 'none';
+        heroEl.src = processedImages[selectedIndex];
+        heroEl.style.display = 'block';
+        previewActions.classList.add('active');
+      }
+
+      // Filmstrip appears only when 2+ photos exist (Progressive Disclosure)
+      if (processedImages.length > 1) {
+        filmWrap.classList.add('visible');
+        filmCount.innerText = `${processedImages.length} photos queued`;
+        filmstrip.innerHTML = processedImages.map((src, idx) => `
+          <div class="film-thumb ${idx === selectedIndex ? 'active' : ''}" onclick="selectPreview(${idx})">
+            <img src="${src}" alt="Photo ${idx + 1}" />
+            <button type="button" class="film-del" onclick="removeImage(event, ${idx})" aria-label="Remove photo">&times;</button>
+          </div>
+        `).join('');
+      } else {
+        filmWrap.classList.remove('visible');
+      }
+
+      details.classList.add('visible');
+      stepPill.innerText = "Step 2 of 2";
+      btnCamText.innerText = "Add Shot";
+      btnGalleryText.innerText = "Add More";
+      submitBtn.disabled = false;
+      submitBtn.innerText = processedImages.length === 1
+        ? "Submit Photo"
+        : `Submit ${processedImages.length} Photos`;
+    }
+
+    function selectPreview(idx) {
+      selectedIndex = idx;
+      renderPreviewState();
+    }
+
+    function removeCurrentPhoto() {
+      if (selectedIndex < 0) return;
+      processedImages.splice(selectedIndex, 1);
+      if (selectedIndex >= processedImages.length) selectedIndex = processedImages.length - 1;
+      renderPreviewState();
+    }
+
+    function removeImage(e, idx) {
+      e.stopPropagation();
+      processedImages.splice(idx, 1);
+      if (selectedIndex >= processedImages.length) selectedIndex = processedImages.length - 1;
+      renderPreviewState();
+    }
+
+    function clearAllImages() {
+      processedImages = [];
+      selectedIndex = -1;
+      renderPreviewState();
     }
 
     function toggleAnonymous() {
       const isAnon = document.getElementById('isAnonymous').checked;
       const senderGroup = document.getElementById('senderGroup');
-      senderGroup.style.opacity = isAnon ? "0.4" : "1";
+      senderGroup.style.display = isAnon ? "none" : "block";
       document.getElementById('senderName').disabled = isAnon;
     }
 
-    function submitBatchSnapshots(e) {
-      e.preventDefault();
-      if (processedImages.length === 0 || !privacyAccepted) return;
+    function showError(text) {
+      const el = document.getElementById('errorBanner');
+      el.innerText = text;
+      el.classList.add('visible');
+    }
 
+    function hideError() {
+      document.getElementById('errorBanner').classList.remove('visible');
+    }
+
+    async function submitBatchSnapshots(e) {
+      e.preventDefault();
+      if (processedImages.length === 0) return;
+      if (!privacyAccepted) {
+        document.getElementById('privacyModal').classList.remove('hidden');
+        return;
+      }
+
+      hideError();
       const btn = document.getElementById('submitBtn');
-      const msg = document.getElementById('statusMsg');
+      const progressWrap = document.getElementById('progressWrap');
+      const progressFill = document.getElementById('progressFill');
+      const progressLabel = document.getElementById('progressLabel');
+      const total = processedImages.length;
 
       btn.disabled = true;
-      let completedCount = 0;
+      progressWrap.classList.add('active');
+      progressFill.style.width = "12%";
 
-      msg.style.color = "#38bdf8";
-      msg.innerText = `Uploading batch (0 / ${processedImages.length})...`;
+      let successCount = 0;
+      let lastError = "";
+      const firstThumb = processedImages[0];
+      const eventTitle = document.getElementById('eventOrChallengeName').value.trim();
 
-      processedImages.forEach((base64Data) => {
+      for (let i = 0; i < total; i++) {
+        progressLabel.innerText = total === 1
+          ? "Uploading your photo..."
+          : `Uploading photo ${i + 1} of ${total}...`;
+        progressFill.style.width = `${Math.round(((i + 0.35) / total) * 100)}%`;
+
         const payload = {
+          action: "upload",
           submissionType: currentMode,
-          eventOrChallengeName: document.getElementById('eventOrChallengeName').value,
+          eventOrChallengeName: eventTitle,
           senderName: document.getElementById('senderName').value,
           isAnonymous: document.getElementById('isAnonymous').checked,
           caption: document.getElementById('caption').value,
-          base64Data: base64Data,
-          privacyConsent: privacyAccepted
+          base64Data: processedImages[i],
+          privacyConsent: true
         };
 
-        fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(() => {
-          completedCount++;
-          if (completedCount === processedImages.length) {
-            btn.innerText = "🚀 Upload Batch";
-            msg.style.color = "#4ade80";
-            msg.innerText = `✨ Successfully uploaded all ${completedCount} snapshot(s)!`;
-            document.getElementById('uploadForm').reset();
-            document.getElementById('previewGrid').innerHTML = '';
-            document.getElementById('placeholderText').style.display = 'block';
-            processedImages = [];
-            btn.disabled = true;
+        try {
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const res = await response.json();
+          if (res.success) {
+            successCount++;
+            progressFill.style.width = `${Math.round(((i + 1) / total) * 100)}%`;
           } else {
-            msg.innerText = `Uploading batch (${completedCount} / ${processedImages.length})...`;
+            lastError = res.error || "Submission could not be saved.";
           }
-        }).catch(() => {
-          completedCount++;
-        });
-      });
+        } catch (err) {
+          lastError = "Connection interrupted. Please try again.";
+        }
+      }
+
+      progressWrap.classList.remove('active');
+      progressFill.style.width = "0%";
+
+      if (successCount === total) {
+        showReceipt(firstThumb, eventTitle, successCount);
+      } else {
+        showError(`Uploaded ${successCount} of ${total}. ${lastError}`);
+        btn.disabled = false;
+      }
+    }
+
+    function showReceipt(thumbSrc, title, count) {
+      document.getElementById('uploadForm').classList.add('hidden');
+      document.getElementById('modeTabsContainer').classList.add('hidden');
+      document.getElementById('stepIndicator').innerText = "Done";
+
+      document.getElementById('receiptThumb').src = thumbSrc;
+      document.getElementById('receiptTitle').innerText = title || "LCC Infomedia";
+      document.getElementById('receiptSubtext').innerText = count === 1
+        ? "Your photo is now in the review queue for publication."
+        : `All ${count} photos are now in the review queue for publication.`;
+      document.getElementById('receiptDetails').innerText =
+        `${count} ${count === 1 ? 'photo' : 'photos'} · ${currentMode === 'PHOTO_OF_THE_WEEK' ? 'Photo of the Week' : 'Live Event POV'}`;
+
+      document.getElementById('receiptView').classList.add('visible');
+    }
+
+    function startNewSubmission() {
+      document.getElementById('receiptView').classList.remove('visible');
+      document.getElementById('uploadForm').reset();
+      document.getElementById('uploadForm').classList.remove('hidden');
+      document.getElementById('modeTabsContainer').classList.remove('hidden');
+      document.getElementById('contextEditor').classList.remove('open');
+      toggleAnonymous();
+      updateModeUI();
+      clearAllImages();
+      applyPortalStatus();
     }
   </script>
 </body>
