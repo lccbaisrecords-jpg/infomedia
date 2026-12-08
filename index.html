@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>LCC Infomedia — Photo Portal</title>
+  <title>LCC InfoMedia — Photo Portal</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -15,7 +15,6 @@
       --hairline: rgba(15, 23, 42, 0.09);
       --border-strong: rgba(15, 23, 42, 0.16);
 
-      /* Institutional & Editorial Accents */
       --accent: #1d4ed8;
       --accent-hover: #1e40af;
       --accent-soft: #eff6ff;
@@ -66,7 +65,6 @@
       align-self: flex-start;
     }
 
-    /* Top App Bar */
     .topbar {
       padding: 16px 18px 12px;
       display: flex;
@@ -89,12 +87,14 @@
     }
 
     .brand-text h1 {
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--ink);
       line-height: 1.2;
     }
+
+    .brand-text h1 .accent-word { color: var(--accent); }
 
     .brand-text p {
       font-size: 11.5px;
@@ -112,10 +112,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Segmented Mode Switcher */
-    .segmented-wrap {
-      padding: 0 18px 12px;
-    }
+    .segmented-wrap { padding: 0 18px 12px; }
 
     .segmented {
       display: flex;
@@ -160,7 +157,6 @@
       display: inline-block;
     }
 
-    /* Main Content */
     .content {
       padding: 4px 18px 20px;
       display: flex;
@@ -168,7 +164,6 @@
       gap: 14px;
     }
 
-    /* Active Event / Theme Pill Bar (Default Effect + Tesler's Law) */
     .context-bar {
       display: flex;
       align-items: center;
@@ -182,10 +177,7 @@
       transition: background 0.2s, color 0.2s;
     }
 
-    .context-bar.potw {
-      background: var(--potw-soft);
-      color: var(--potw);
-    }
+    .context-bar.potw { background: var(--potw-soft); color: var(--potw); }
 
     .context-label {
       display: flex;
@@ -216,14 +208,10 @@
 
     .context-edit-btn:hover { opacity: 1; background: rgba(0, 0, 0, 0.05); }
 
-    .context-editor {
-      display: none;
-      margin-top: -6px;
-    }
-
+    .context-editor { display: none; margin-top: -6px; }
     .context-editor.open { display: block; }
 
-    /* Full-Bleed Viewfinder */
+    /* Full-Bleed 4:5 Viewfinder */
     .viewfinder {
       position: relative;
       width: 100%;
@@ -237,12 +225,7 @@
       -webkit-user-select: none;
     }
 
-    .vf-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
+    .vf-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
 
     .vf-empty {
       display: flex;
@@ -272,19 +255,8 @@
       color: var(--ink);
     }
 
-    .vf-empty h3 {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .vf-empty p {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      max-width: 240px;
-      line-height: 1.45;
-    }
+    .vf-empty h3 { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .vf-empty p { font-size: 12.5px; color: var(--ink-muted); max-width: 240px; line-height: 1.45; }
 
     .vf-media {
       object-fit: cover;
@@ -296,7 +268,6 @@
 
     .vf-media.mirrored { transform: scaleX(-1); }
 
-    /* Subtle Shutter Flash */
     .shutter-flash {
       position: absolute;
       inset: 0;
@@ -309,13 +280,12 @@
 
     .shutter-flash.flash { opacity: 0.85; transition: none; }
 
-    /* Event Frame Overlay */
     .frame-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 4;
-      background-size: cover;
+      background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
       display: flex;
@@ -342,7 +312,6 @@
 
     .frame-overlay.has-custom-frame .frame-tag { display: none; }
 
-    /* Camera Status / Double-Tap Toast */
     .cam-toast {
       position: absolute;
       top: 14px;
@@ -363,12 +332,8 @@
       white-space: nowrap;
     }
 
-    .cam-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .cam-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Native-Style Live Camera HUD */
     .cam-hud {
       position: absolute;
       inset: auto 0 0 0;
@@ -395,7 +360,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
     .hud-circle-btn:active { transform: scale(0.92); }
@@ -426,7 +391,6 @@
     .shutter-btn:active { transform: scale(0.94); }
     .shutter-btn:active::after { transform: scale(0.88); }
 
-    /* Floating Preview Action Pills (when a photo is captured/selected) */
     .preview-top-actions {
       position: absolute;
       top: 12px;
@@ -454,7 +418,6 @@
       gap: 4px;
     }
 
-    /* Capture / Gallery Action Bar */
     .capture-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -474,7 +437,7 @@
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     .action-btn:hover { background: var(--surface-subtle); }
@@ -488,7 +451,6 @@
 
     .action-btn.primary-soft:hover { background: #1e293b; }
 
-    /* Filmstrip (Progressive Disclosure: only shown for 2+ shots) */
     .filmstrip-wrap {
       display: none;
       flex-direction: column;
@@ -516,12 +478,7 @@
       cursor: pointer;
     }
 
-    .filmstrip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
+    .filmstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
 
     .film-thumb {
       position: relative;
@@ -532,7 +489,6 @@
       border: 2px solid transparent;
       cursor: pointer;
       background: #111;
-      transition: border-color 0.15s ease;
     }
 
     .film-thumb.active { border-color: var(--accent); }
@@ -556,7 +512,6 @@
       justify-content: center;
     }
 
-    /* Details Drawer (Progressive Disclosure: revealed once photo exists) */
     .details-section {
       display: none;
       flex-direction: column;
@@ -581,10 +536,7 @@
       margin-bottom: 6px;
     }
 
-    .field label span {
-      font-weight: 400;
-      color: var(--ink-muted);
-    }
+    .field label span { font-weight: 400; color: var(--ink-muted); }
 
     .input {
       width: 100%;
@@ -605,7 +557,6 @@
 
     textarea.input { resize: none; line-height: 1.45; }
 
-    /* Attribution Toggle Row */
     .switch-row {
       display: flex;
       align-items: center;
@@ -616,21 +567,11 @@
       cursor: pointer;
     }
 
-    .switch-copy {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .switch-copy { display: flex; flex-direction: column; }
     .switch-copy strong { font-size: 13px; font-weight: 600; color: var(--ink); }
     .switch-copy small { font-size: 11.5px; color: var(--ink-muted); }
 
-    .ios-switch {
-      position: relative;
-      width: 42px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
+    .ios-switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
     .ios-switch input { opacity: 0; width: 0; height: 0; }
 
     .ios-slider {
@@ -657,7 +598,6 @@
     .ios-switch input:checked + .ios-slider { background: var(--ink); }
     .ios-switch input:checked + .ios-slider::before { transform: translateX(18px); }
 
-    /* Primary Submit Button (Von Restorff Effect) */
     .btn-submit {
       width: 100%;
       padding: 13px 16px;
@@ -681,13 +621,7 @@
     .btn-submit.potw:hover { background: var(--potw-hover); }
     .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Progress Bar (Goal-Gradient Effect) */
-    .progress-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .progress-wrap { display: none; flex-direction: column; gap: 6px; }
     .progress-wrap.active { display: flex; }
 
     .progress-track {
@@ -706,12 +640,7 @@
       transition: width 0.25s ease;
     }
 
-    .progress-label {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      text-align: center;
-      font-weight: 500;
-    }
+    .progress-label { font-size: 12px; color: var(--ink-secondary); text-align: center; font-weight: 500; }
 
     .error-banner {
       display: none;
@@ -726,7 +655,6 @@
 
     .error-banner.visible { display: block; }
 
-    /* Receipt Screen (Peak-End Rule) */
     .receipt-view {
       display: none;
       flex-direction: column;
@@ -750,18 +678,8 @@
       justify-content: center;
     }
 
-    .receipt-view h2 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .receipt-view p {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-      max-width: 300px;
-    }
+    .receipt-view h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .receipt-view p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; max-width: 300px; }
 
     .receipt-card {
       width: 100%;
@@ -774,18 +692,10 @@
       text-align: left;
     }
 
-    .receipt-card img {
-      width: 54px;
-      height: 54px;
-      border-radius: 8px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
+    .receipt-card img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
     .receipt-meta { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.45; }
     .receipt-meta strong { display: block; color: var(--ink); font-size: 13.5px; }
 
-    /* Closed Portal View */
     .closed-view {
       display: none;
       flex-direction: column;
@@ -799,7 +709,6 @@
     .closed-view h2 { font-size: 17px; font-weight: 700; color: var(--ink); }
     .closed-view p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; max-width: 280px; }
 
-    /* Privacy Sheet Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -813,9 +722,7 @@
       padding: 12px;
     }
 
-    @media (min-width: 520px) {
-      .modal-backdrop { align-items: center; }
-    }
+    @media (min-width: 520px) { .modal-backdrop { align-items: center; } }
 
     .modal-sheet {
       background: var(--surface);
@@ -840,11 +747,7 @@
       justify-content: center;
     }
 
-    .modal-sheet h3 {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .modal-sheet h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
 
     .modal-list {
       list-style: none;
@@ -856,11 +759,7 @@
       line-height: 1.45;
     }
 
-    .modal-list li {
-      padding-left: 14px;
-      position: relative;
-    }
-
+    .modal-list li { padding-left: 14px; position: relative; }
     .modal-list li::before {
       content: "";
       position: absolute;
@@ -877,7 +776,7 @@
 </head>
 <body>
 
-  <!-- Data Privacy & Content Agreement -->
+  <!-- Data Privacy & One-Time Camera Entry -->
   <div id="privacyModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-icon">
@@ -885,31 +784,30 @@
       </div>
       <div>
         <h3>Media Submission Guidelines</h3>
-        <p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">Before sharing photos with LCC Infomedia, please review:</p>
+        <p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">Before sharing photos with LCC InfoMedia, please review:</p>
       </div>
       <ul class="modal-list">
         <li>Submitted photos are used exclusively for official La Consolacion College – Bais City publications and weekly features.</li>
         <li>You confirm these photos are your own and contain appropriate campus content.</li>
-        <li>The Infomedia team reviews, frames, and curates entries prior to publishing.</li>
+        <li>The InfoMedia team reviews, frames, and curates entries prior to publishing.</li>
       </ul>
-      <button type="button" class="btn-submit" onclick="acceptPrivacy()">Agree &amp; Continue</button>
+      <button type="button" class="btn-submit" onclick="acceptPrivacy(true)">Agree &amp; Start Camera</button>
+      <button type="button" class="action-btn" style="width:100%;" onclick="acceptPrivacy(false)">Agree &amp; Upload from Gallery</button>
     </div>
   </div>
 
   <main class="app-shell">
-    <!-- Header -->
     <header class="topbar">
       <div class="brand">
-        <img id="portalLogo" class="brand-logo" src="logo.png" alt="LCC Infomedia" onerror="this.style.display='none'" />
+        <img id="portalLogo" class="brand-logo" src="logo.png" alt="LCC InfoMedia" onerror="this.style.display='none'" />
         <div class="brand-text">
-          <h1>LCC Infomedia</h1>
+          <h1>LCC Info<span class="accent-word">Media</span></h1>
           <p>Campus Photo Portal</p>
         </div>
       </div>
       <span id="stepIndicator" class="step-indicator">Step 1 of 2</span>
     </header>
 
-    <!-- Mode Switcher -->
     <div class="segmented-wrap" id="modeTabsContainer">
       <div class="segmented" role="tablist">
         <button type="button" class="seg-btn active pov" id="btnPov" onclick="switchMode('EVENT_POV')">
@@ -921,7 +819,6 @@
       </div>
     </div>
 
-    <!-- Closed State -->
     <section id="closedView" class="closed-view">
       <div class="vf-empty-icon">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -930,14 +827,13 @@
       <p>Both Live Event POV and Photo of the Week are currently paused. Check back during the next campus event or weekly theme.</p>
     </section>
 
-    <!-- Receipt Screen (Peak-End Rule) -->
     <section id="receiptView" class="receipt-view">
       <div class="receipt-badge">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
       <div>
         <h2>Submitted for Review</h2>
-        <p id="receiptSubtext">Your photo has been received by the LCC Infomedia team.</p>
+        <p id="receiptSubtext">Your photo has been received by the LCC InfoMedia team.</p>
       </div>
       <div class="receipt-card">
         <img id="receiptThumb" src="" alt="Submitted photo" />
@@ -949,9 +845,7 @@
       <button type="button" class="action-btn primary-soft" style="width:100%;" onclick="startNewSubmission()">Submit Another Photo</button>
     </section>
 
-    <!-- Main Form Workspace -->
     <form id="uploadForm" class="content" onsubmit="submitBatchSnapshots(event)">
-      <!-- Active Event / Theme Display (Default Effect) -->
       <div id="contextBar" class="context-bar">
         <div class="context-label">
           <span id="contextPrefix">Event:</span>
@@ -964,7 +858,6 @@
         <input type="text" id="eventOrChallengeName" class="input" value="Campus Event 2026" oninput="syncContextDisplay(this.value)" required />
       </div>
 
-      <!-- Full-Size Viewfinder -->
       <div class="viewfinder" id="viewfinderContainer" onpointerup="handleViewfinderTap(event)">
         <div id="emptyState" class="vf-layer vf-empty">
           <div class="vf-empty-icon">
@@ -974,21 +867,15 @@
           <p>Use the live camera or pick photos from your gallery. Double-tap the camera to flip lenses.</p>
         </div>
 
-        <!-- Captured / Selected Full-Size Image (Never Shrinks!) -->
         <img id="heroPreview" class="vf-layer vf-media" alt="Selected photo preview" />
-
-        <!-- Live Video Feed -->
         <video id="cameraStream" class="vf-layer vf-media" autoplay playsinline muted></video>
 
-        <!-- Event Frame Overlay (Live POV only) -->
         <div id="eventFrame" class="frame-overlay">
           <span class="frame-tag"><span class="live-dot"></span> LIVE POV</span>
         </div>
 
-        <!-- Subtle Camera Flip / Hint Toast -->
-        <div id="camToast" class="cam-toast">Double-tap to switch camera</div>
+        <div id="camToast" class="cam-toast">Double-tap to flip camera</div>
 
-        <!-- Top-Right Preview Remove Pill -->
         <div id="previewTopActions" class="preview-top-actions">
           <button type="button" class="preview-pill-btn" onclick="removeCurrentPhoto()">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -996,9 +883,8 @@
           </button>
         </div>
 
-        <!-- Native-Feel Camera HUD -->
         <div id="camHud" class="cam-hud">
-          <button type="button" class="hud-circle-btn" onclick="closeCamera()" aria-label="Close camera">
+          <button type="button" class="hud-circle-btn" onclick="pauseCameraView()" aria-label="Close camera">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
           <button type="button" class="shutter-btn" onclick="takeSnapshot()" aria-label="Take photo"></button>
@@ -1007,13 +893,11 @@
           </button>
         </div>
 
-        <!-- Shutter Flash Layer -->
         <div id="shutterFlash" class="shutter-flash"></div>
       </div>
 
-      <!-- Primary Camera & Gallery Triggers -->
       <div class="capture-actions" id="captureActions">
-        <button type="button" class="action-btn primary-soft" id="btnOpenCamera" onclick="startLiveCamera(currentFacingMode)">
+        <button type="button" class="action-btn primary-soft" id="btnOpenCamera" onclick="openOrResumeCamera()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           <span id="btnCamText">Open Camera</span>
         </button>
@@ -1023,11 +907,9 @@
         </button>
       </div>
 
-      <!-- Hidden File Inputs -->
       <input type="file" id="imageFiles" accept="image/*" multiple style="display:none;" onchange="handleFileSelection(event)" />
       <input type="file" id="nativeCamInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFileSelection(event)" />
 
-      <!-- Filmstrip (Only visible when 2+ photos are queued) -->
       <div id="filmstripWrap" class="filmstrip-wrap">
         <div class="filmstrip-meta">
           <span id="filmCountLabel">2 photos selected</span>
@@ -1036,7 +918,6 @@
         <div id="filmstrip" class="filmstrip"></div>
       </div>
 
-      <!-- Step 2: Details & Submit (Progressive Disclosure) -->
       <div id="detailsSection" class="details-section">
         <div class="field">
           <label for="caption">Caption <span>(optional)</span></label>
@@ -1079,6 +960,8 @@
     let selectedIndex = -1;
     let privacyAccepted = sessionStorage.getItem("lcc_privacy_ok") === "1";
     let mediaStream = null;
+    let streamFacingMode = null;
+    let isCameraLiveVisible = false;
     let currentFacingMode = "environment";
     let isSwitchingCamera = false;
     let lastVfTap = 0;
@@ -1088,6 +971,7 @@
       POV_STATUS: "OPEN",
       POTW_STATUS: "OPEN",
       ACTIVE_FRAME_URL: "",
+      ACTIVE_FRAME_FILE_ID: "",
       ACTIVE_FRAME_RENDER_URL: "",
       ACTIVE_EVENT_NAME: "Campus Event 2026",
       ACTIVE_POTW_THEME: "Photo of the Week Challenge"
@@ -1096,14 +980,35 @@
     document.addEventListener("DOMContentLoaded", () => {
       if (privacyAccepted) {
         document.getElementById('privacyModal').classList.add('hidden');
+        autoStartIfCameraGranted();
       }
       fetchSettings();
     });
 
-    function acceptPrivacy() {
+    // Release hardware camera cleanly only when leaving page/tab
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) releaseCameraHard();
+    });
+    window.addEventListener("pagehide", () => releaseCameraHard());
+
+    async function autoStartIfCameraGranted() {
+      try {
+        if (navigator.permissions && navigator.permissions.query) {
+          const perm = await navigator.permissions.query({ name: "camera" });
+          if (perm.state === "granted" && processedImages.length === 0) {
+            startLiveCamera(currentFacingMode, false, true);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function acceptPrivacy(openCamImmediately) {
       privacyAccepted = true;
       sessionStorage.setItem("lcc_privacy_ok", "1");
       document.getElementById('privacyModal').classList.add('hidden');
+      if (openCamImmediately) {
+        startLiveCamera(currentFacingMode);
+      }
     }
 
     function fetchSettings() {
@@ -1112,18 +1017,47 @@
         .then(res => {
           if (res.success && res.settings) {
             systemSettings = Object.assign(systemSettings, res.settings);
-            const frameEl = document.getElementById('eventFrame');
-            const frameUrl = systemSettings.ACTIVE_FRAME_RENDER_URL || systemSettings.ACTIVE_FRAME_URL;
-            if (frameUrl) {
-              frameEl.style.backgroundImage = `url('${frameUrl}')`;
-              frameEl.classList.add('has-custom-frame');
-            } else {
-              frameEl.style.backgroundImage = "";
-              frameEl.classList.remove('has-custom-frame');
-            }
+            loadActiveEventFrame(
+              systemSettings.ACTIVE_FRAME_RENDER_URL || systemSettings.ACTIVE_FRAME_URL,
+              systemSettings.ACTIVE_FRAME_FILE_ID
+            );
             applyPortalStatus();
             updateModeUI();
           }
+        })
+        .catch(() => {});
+    }
+
+    function loadActiveEventFrame(renderUrl, fileId) {
+      const frameEl = document.getElementById('eventFrame');
+      if (!renderUrl && !fileId) {
+        frameEl.style.backgroundImage = "";
+        frameEl.classList.remove('has-custom-frame');
+        return;
+      }
+
+      const applySrc = (src) => {
+        frameEl.style.backgroundImage = `url('${src}')`;
+        frameEl.classList.add('has-custom-frame');
+      };
+
+      if (renderUrl) {
+        const probe = new Image();
+        probe.onload = () => applySrc(renderUrl);
+        probe.onerror = () => {
+          if (fileId) fetchFrameViaProxy(fileId, applySrc);
+        };
+        probe.src = renderUrl;
+      } else if (fileId) {
+        fetchFrameViaProxy(fileId, applySrc);
+      }
+    }
+
+    function fetchFrameViaProxy(fileId, onReady) {
+      fetch(`${APPS_SCRIPT_URL}?action=getImageData&id=${encodeURIComponent(fileId)}`)
+        .then(res => res.json())
+        .then(res => {
+          if (res.success && res.dataUrl) onReady(res.dataUrl);
         })
         .catch(() => {});
     }
@@ -1147,7 +1081,7 @@
         form.classList.add('hidden');
         closedView.classList.add('visible');
         stepPill.innerText = "Closed";
-        closeCamera();
+        releaseCameraHard();
         return;
       }
 
@@ -1215,7 +1149,7 @@
       document.getElementById('contextDisplay').innerText = val.trim() || "Untitled";
     }
 
-    /* ---------------- Camera & Double-Tap Flip ---------------- */
+    /* ---------------- Camera (One-Time Prompt + Instant Resume + Double-Tap Flip) ---------------- */
     function showCamToast(text, duration = 1800) {
       const toast = document.getElementById('camToast');
       toast.innerText = text;
@@ -1225,7 +1159,7 @@
     }
 
     function handleViewfinderTap(e) {
-      if (!mediaStream || isSwitchingCamera) return;
+      if (!isCameraLiveVisible || isSwitchingCamera) return;
       if (e.target.closest('.cam-hud') || e.target.closest('button')) return;
 
       const now = Date.now();
@@ -1239,23 +1173,51 @@
       }
     }
 
-    async function startLiveCamera(facingMode, isFlip = false) {
+    function openOrResumeCamera() {
+      // If stream is already authorized & alive in standby, resume instantly with ZERO permission prompt!
+      if (mediaStream && streamFacingMode === currentFacingMode) {
+        const tracks = mediaStream.getVideoTracks();
+        if (tracks.length > 0 && tracks[0].readyState === "live") {
+          tracks.forEach(t => { t.enabled = true; });
+          const videoEl = document.getElementById('cameraStream');
+          videoEl.play().catch(() => {});
+          showLiveCameraUI(currentFacingMode, false);
+          return;
+        }
+      }
+      startLiveCamera(currentFacingMode);
+    }
+
+    function showLiveCameraUI(facingMode, isFlip) {
+      const videoEl = document.getElementById('cameraStream');
+      videoEl.classList.toggle('mirrored', facingMode === 'user');
+      videoEl.style.display = 'block';
+      document.getElementById('heroPreview').style.display = 'none';
+      document.getElementById('emptyState').style.display = 'none';
+      document.getElementById('previewTopActions').classList.remove('active');
+      document.getElementById('camHud').classList.add('active');
+      document.getElementById('captureActions').style.display = 'none';
+      isCameraLiveVisible = true;
+
+      showCamToast(
+        isFlip
+          ? (facingMode === 'user' ? "Front camera" : "Back camera")
+          : "Double-tap to flip camera",
+        isFlip ? 1200 : 2200
+      );
+    }
+
+    async function startLiveCamera(facingMode, isFlip = false, silentOnFail = false) {
       if (isSwitchingCamera) return;
       isSwitchingCamera = true;
       hideError();
 
       const videoEl = document.getElementById('cameraStream');
-      const heroEl = document.getElementById('heroPreview');
-      const emptyEl = document.getElementById('emptyState');
-      const camHud = document.getElementById('camHud');
-      const previewActions = document.getElementById('previewTopActions');
-      const captureBar = document.getElementById('captureActions');
-
-      stopStreamTracks();
+      releaseCameraHard();
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         isSwitchingCamera = false;
-        document.getElementById('nativeCamInput').click();
+        if (!silentOnFail) document.getElementById('nativeCamInput').click();
         return;
       }
 
@@ -1264,63 +1226,60 @@
           video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 1600 } },
           audio: false
         });
+        streamFacingMode = facingMode;
         videoEl.srcObject = mediaStream;
         await videoEl.play();
-
-        videoEl.classList.toggle('mirrored', facingMode === 'user');
-        videoEl.style.display = 'block';
-        heroEl.style.display = 'none';
-        emptyEl.style.display = 'none';
-        previewActions.classList.remove('active');
-        camHud.classList.add('active');
-        captureBar.style.display = 'none';
-
-        showCamToast(
-          isFlip
-            ? (facingMode === 'user' ? "Front camera" : "Back camera")
-            : "Double-tap to flip camera",
-          isFlip ? 1200 : 2400
-        );
+        showLiveCameraUI(facingMode, isFlip);
       } catch (err) {
-        document.getElementById('nativeCamInput').click();
+        if (!silentOnFail) document.getElementById('nativeCamInput').click();
       } finally {
         isSwitchingCamera = false;
       }
     }
 
     async function flipCamera() {
-      if (!mediaStream || isSwitchingCamera) return;
+      if (!isCameraLiveVisible || isSwitchingCamera) return;
       currentFacingMode = (currentFacingMode === "environment") ? "user" : "environment";
       await startLiveCamera(currentFacingMode, true);
     }
 
-    function stopStreamTracks() {
+    // Soft-pause keeps permission alive for instant resume on the same session
+    function pauseCameraView() {
+      isCameraLiveVisible = false;
+      const videoEl = document.getElementById('cameraStream');
+      videoEl.pause();
+      videoEl.style.display = 'none';
+      if (mediaStream) {
+        mediaStream.getVideoTracks().forEach(t => { t.enabled = false; });
+      }
+      document.getElementById('camHud').classList.remove('active');
+      document.getElementById('captureActions').style.display = 'grid';
+      renderPreviewState();
+    }
+
+    function releaseCameraHard() {
+      isCameraLiveVisible = false;
       if (mediaStream) {
         mediaStream.getTracks().forEach(track => track.stop());
         mediaStream = null;
+        streamFacingMode = null;
       }
       const videoEl = document.getElementById('cameraStream');
       videoEl.srcObject = null;
       videoEl.style.display = 'none';
-    }
-
-    function closeCamera() {
-      stopStreamTracks();
       document.getElementById('camHud').classList.remove('active');
       document.getElementById('captureActions').style.display = 'grid';
-      renderPreviewState();
     }
 
     function takeSnapshot() {
       const videoEl = document.getElementById('cameraStream');
       if (!mediaStream || !videoEl.videoWidth) return;
 
-      // Subtle tactile shutter flash
       const flash = document.getElementById('shutterFlash');
       flash.classList.add('flash');
       requestAnimationFrame(() => setTimeout(() => flash.classList.remove('flash'), 30));
 
-      const MAX_SIZE = 1280;
+      const MAX_SIZE = 1080;
       let width = videoEl.videoWidth;
       let height = videoEl.videoHeight;
 
@@ -1343,16 +1302,15 @@
       }
       ctx.drawImage(videoEl, 0, 0, width, height);
 
-      const compressedBase64 = canvas.toDataURL('image/jpeg', 0.84);
+      const compressedBase64 = canvas.toDataURL('image/jpeg', 0.78);
       processedImages.push(compressedBase64);
       selectedIndex = processedImages.length - 1;
 
-      // Paint full-size preview immediately BEFORE stopping camera so there is zero shrink or jump
       const heroEl = document.getElementById('heroPreview');
       heroEl.src = compressedBase64;
       heroEl.style.display = 'block';
 
-      closeCamera();
+      pauseCameraView();
     }
 
     function handleFileSelection(e) {
@@ -1360,9 +1318,7 @@
       if (files.length === 0) return;
 
       hideError();
-      stopStreamTracks();
-      document.getElementById('camHud').classList.remove('active');
-      document.getElementById('captureActions').style.display = 'grid';
+      pauseCameraView();
 
       files.forEach(file => {
         const reader = new FileReader();
@@ -1370,7 +1326,7 @@
           const img = new Image();
           img.onload = function() {
             const canvas = document.createElement('canvas');
-            const MAX_SIZE = 1280;
+            const MAX_SIZE = 1080;
             let width = img.width;
             let height = img.height;
 
@@ -1385,7 +1341,7 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
 
-            const compressedBase64 = canvas.toDataURL('image/jpeg', 0.84);
+            const compressedBase64 = canvas.toDataURL('image/jpeg', 0.78);
             processedImages.push(compressedBase64);
             selectedIndex = processedImages.length - 1;
             renderPreviewState();
@@ -1415,7 +1371,7 @@
         selectedIndex = -1;
         heroEl.style.display = 'none';
         heroEl.src = '';
-        if (!mediaStream) emptyEl.style.display = 'flex';
+        if (!isCameraLiveVisible) emptyEl.style.display = 'flex';
         previewActions.classList.remove('active');
         filmWrap.classList.remove('visible');
         details.classList.remove('visible');
@@ -1429,14 +1385,13 @@
         selectedIndex = processedImages.length - 1;
       }
 
-      if (!mediaStream) {
+      if (!isCameraLiveVisible) {
         emptyEl.style.display = 'none';
         heroEl.src = processedImages[selectedIndex];
         heroEl.style.display = 'block';
         previewActions.classList.add('active');
       }
 
-      // Filmstrip appears only when 2+ photos exist (Progressive Disclosure)
       if (processedImages.length > 1) {
         filmWrap.classList.add('visible');
         filmCount.innerText = `${processedImages.length} photos queued`;
@@ -1487,8 +1442,7 @@
 
     function toggleAnonymous() {
       const isAnon = document.getElementById('isAnonymous').checked;
-      const senderGroup = document.getElementById('senderGroup');
-      senderGroup.style.display = isAnon ? "none" : "block";
+      document.getElementById('senderGroup').style.display = isAnon ? "none" : "block";
       document.getElementById('senderName').disabled = isAnon;
     }
 
@@ -1519,7 +1473,7 @@
 
       btn.disabled = true;
       progressWrap.classList.add('active');
-      progressFill.style.width = "12%";
+      progressFill.style.width = "15%";
 
       let successCount = 0;
       let lastError = "";
@@ -1530,7 +1484,7 @@
         progressLabel.innerText = total === 1
           ? "Uploading your photo..."
           : `Uploading photo ${i + 1} of ${total}...`;
-        progressFill.style.width = `${Math.round(((i + 0.35) / total) * 100)}%`;
+        progressFill.style.width = `${Math.round(((i + 0.4) / total) * 100)}%`;
 
         const payload = {
           action: "upload",
@@ -1565,6 +1519,7 @@
       progressFill.style.width = "0%";
 
       if (successCount === total) {
+        releaseCameraHard();
         showReceipt(firstThumb, eventTitle, successCount);
       } else {
         showError(`Uploaded ${successCount} of ${total}. ${lastError}`);
@@ -1578,7 +1533,7 @@
       document.getElementById('stepIndicator').innerText = "Done";
 
       document.getElementById('receiptThumb').src = thumbSrc;
-      document.getElementById('receiptTitle').innerText = title || "LCC Infomedia";
+      document.getElementById('receiptTitle').innerText = title || "LCC InfoMedia";
       document.getElementById('receiptSubtext').innerText = count === 1
         ? "Your photo is now in the review queue for publication."
         : `All ${count} photos are now in the review queue for publication.`;
