@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LCC Infomedia — Moderation Console</title>
+  <title>InfoMedia Console — LCC Bais</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -45,7 +45,38 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Login Gate */
+    /* Stylized Brand Wordmark: InfoMedia Console */
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1;
+    }
+
+    .brand-im {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .brand-im span { color: var(--accent); }
+
+    .brand-sep {
+      width: 1px;
+      height: 15px;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+
+    .brand-sub {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Login Overlay */
     .login-overlay {
       position: fixed;
       inset: 0;
@@ -67,21 +98,8 @@
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
 
-    .login-header {
-      margin-bottom: 24px;
-    }
-
-    .login-header h2 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .login-header p {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
+    .login-header { margin-bottom: 24px; }
+    .login-header p { font-size: 13px; color: var(--ink-muted); margin-top: 8px; }
 
     .field { margin-bottom: 16px; }
     .field label {
@@ -97,7 +115,7 @@
       padding: 10px 12px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink);
       background: var(--surface);
       outline: none;
@@ -124,18 +142,17 @@
       white-space: nowrap;
     }
 
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
     .btn-primary { background: var(--ink); color: #fff; }
     .btn-primary:hover { background: #1e293b; }
-
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: #1e40af; }
-
     .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
     .btn-outline:hover { background: var(--surface-subtle); }
-
+    .btn-danger-ghost { background: transparent; color: var(--danger); border-color: #fecaca; }
+    .btn-danger-ghost:hover { background: var(--danger-soft); }
     .btn-fb { background: var(--fb); color: #fff; }
     .btn-fb:hover { background: #1565d8; }
-
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* Top App Navigation */
@@ -143,7 +160,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--hairline);
@@ -160,30 +177,10 @@
       flex-wrap: wrap;
     }
 
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+    .nav-left { display: flex; align-items: center; gap: 20px; }
 
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-brand img {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .nav-brand strong {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+    .nav-brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; }
 
     .nav-tabs {
       display: flex;
@@ -223,14 +220,8 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* Quick Portal Status Pills in Header */
     .status-chip {
       display: inline-flex;
       align-items: center;
@@ -248,28 +239,18 @@
 
     .status-chip:hover { background: var(--surface-subtle); }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; }
     .status-dot.open { background: var(--success); }
     .status-dot.closed { background: var(--danger); }
 
     .admin-user-pill {
       font-size: 12.5px;
       color: var(--ink-muted);
-      padding-left: 6px;
+      padding-left: 8px;
       border-left: 1px solid var(--hairline);
     }
 
-    /* Main Workspace */
-    .workspace {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px;
-    }
+    .workspace { max-width: 1240px; margin: 0 auto; padding: 24px; }
 
     .toolbar {
       display: flex;
@@ -280,11 +261,7 @@
       margin-bottom: 20px;
     }
 
-    .filter-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .filter-pill {
       padding: 7px 14px;
@@ -298,19 +275,11 @@
       transition: all 0.15s;
     }
 
-    .filter-pill.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
+    .filter-pill.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
 
-    .toolbar-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Review Cards Grid */
+    /* Review Queue */
     .queue-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -325,7 +294,7 @@
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .review-img-wrap {
@@ -372,34 +341,13 @@
       gap: 14px;
     }
 
-    .review-caption {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.4;
-      word-break: break-word;
-    }
+    .review-caption { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; word-break: break-word; }
+    .review-caption.muted { color: var(--ink-muted); font-weight: 400; font-style: italic; }
 
-    .review-caption.muted {
-      color: var(--ink-muted);
-      font-weight: 400;
-      font-style: italic;
-    }
-
-    .review-meta {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-
+    .review-meta { font-size: 12px; color: var(--ink-muted); margin-top: 6px; line-height: 1.5; }
     .review-meta strong { color: var(--ink-secondary); font-weight: 600; }
 
-    .decision-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .decision-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .btn-approve {
       background: var(--success);
@@ -433,11 +381,7 @@
       gap: 5px;
     }
 
-    .btn-reject:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #fecaca;
-    }
+    .btn-reject:hover { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
 
     .empty-state {
       grid-column: 1 / -1;
@@ -450,16 +394,22 @@
       font-size: 14px;
     }
 
-    /* Settings View */
-    .settings-grid {
+    /* Settings & Frame Studio Layout */
+    .settings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .settings-top-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 820px) {
-      .settings-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .settings-top-grid { grid-template-columns: 1fr; }
     }
 
     .panel {
@@ -470,25 +420,19 @@
       box-shadow: var(--shadow-card);
     }
 
-    .panel h3 {
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-
-    .panel-sub {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-bottom: 20px;
-    }
-
-    .toggle-list {
+    .panel-head {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
-      margin-bottom: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
+
+    .panel h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
+    .panel-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 3px; }
+
+    .toggle-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 
     .toggle-item {
       display: flex;
@@ -503,14 +447,7 @@
     .toggle-item strong { display: block; font-size: 13.5px; }
     .toggle-item small { font-size: 12px; color: var(--ink-muted); }
 
-    .ios-switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
+    .ios-switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; cursor: pointer; }
     .ios-switch input { opacity: 0; width: 0; height: 0; }
 
     .ios-slider {
@@ -537,21 +474,271 @@
     .ios-switch input:checked + .ios-slider { background: var(--success); }
     .ios-switch input:checked + .ios-slider::before { transform: translateX(20px); }
 
-    .frame-preview-box {
-      margin-top: 10px;
-      width: 120px;
-      aspect-ratio: 4 / 5;
-      border-radius: 10px;
+    /* Frame Studio: Paste Dropzone + Live Mock View */
+    .frame-studio {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .frame-studio { grid-template-columns: 1fr; }
+    }
+
+    .paste-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 16px;
+    }
+
+    .paste-zone:hover, .paste-zone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .paste-zone-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .paste-zone-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
-      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 14px 14px;
+      border-radius: 5px;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+    }
+
+    .staged-bar {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .staged-bar.visible { display: flex; }
+
+    .staged-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ref-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    /* Live Mock Preview Phone Card */
+    .mock-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .mock-bg-tabs {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 2px;
+      border-radius: 7px;
+      gap: 2px;
+    }
+
+    .mock-bg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .mock-bg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .mock-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
       overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #1e293b;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    .mock-viewport.bg-grid {
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 16px 16px;
+    }
+
+    .mock-photo-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mock-frame-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
       display: none;
     }
 
-    .frame-preview-box.visible { display: block; }
-    .frame-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+    .mock-frame-layer.visible { display: block; }
 
-    /* Toast Notification */
+    .mock-status-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Saved Frame Library Grid */
+    .library-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .library-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .library-head h4 { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .frame-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .frame-card.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+    }
+
+    .frame-thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 12px 12px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .frame-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .active-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .frame-card-body {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .frame-card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frame-card-date {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .frame-card-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .frame-card-actions button {
+      flex: 1;
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Toast & Lightbox */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -572,7 +759,6 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Inspection Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -598,9 +784,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
-    @media (max-width: 720px) {
-      .lightbox-card { grid-template-columns: 1fr; overflow-y: auto; }
-    }
+    @media (max-width: 720px) { .lightbox-card { grid-template-columns: 1fr; overflow-y: auto; } }
 
     .lightbox-media {
       background: #0f1115;
@@ -610,11 +794,7 @@
       max-height: 80vh;
     }
 
-    .lightbox-media img {
-      max-width: 100%;
-      max-height: 80vh;
-      object-fit: contain;
-    }
+    .lightbox-media img { max-width: 100%; max-height: 80vh; object-fit: contain; }
 
     .lightbox-sidebar {
       padding: 22px;
@@ -647,7 +827,11 @@
   <div id="loginOverlay" class="login-overlay">
     <div class="login-card">
       <div class="login-header">
-        <h2>LCC Infomedia Admin</h2>
+        <div class="brand-wordmark">
+          <span class="brand-im">Info<span>Media</span></span>
+          <span class="brand-sep"></span>
+          <span class="brand-sub">Console</span>
+        </div>
         <p>Sign in to moderate student submissions and portal settings.</p>
       </div>
       <form onsubmit="handleAdminLogin(event)">
@@ -683,8 +867,8 @@
           <div id="lbMeta" style="font-size:12.5px; color:var(--ink-muted); line-height:1.6;"></div>
         </div>
         <div class="decision-row">
-          <button type="button" class="btn-approve" id="lbApproveBtn">Approve</button>
-          <button type="button" class="btn-reject" id="lbRejectBtn">Reject</button>
+          <button type="button" class="btn-approve" id="lbApproveBtn">OK</button>
+          <button type="button" class="btn-reject" id="lbRejectBtn">Not OK</button>
         </div>
       </div>
     </div>
@@ -699,8 +883,12 @@
       <div class="navbar-inner">
         <div class="nav-left">
           <div class="nav-brand">
-            <img src="logo.png" alt="LCC Infomedia" onerror="this.style.display='none'" />
-            <strong>Infomedia Console</strong>
+            <img src="logo.png" alt="LCC InfoMedia" onerror="this.style.display='none'" />
+            <span class="brand-wordmark">
+              <span class="brand-im">Info<span>Media</span></span>
+              <span class="brand-sep"></span>
+              <span class="brand-sub">Console</span>
+            </span>
           </div>
           <div class="nav-tabs">
             <button type="button" class="nav-tab active" id="tabQueue" onclick="switchView('queue')">
@@ -713,10 +901,10 @@
         </div>
 
         <div class="nav-right">
-          <button type="button" class="status-chip" id="hdrPovChip" onclick="toggleSystemStatus('POV_STATUS')" title="Click to toggle Live POV">
+          <button type="button" class="status-chip" onclick="toggleSystemStatus('POV_STATUS')" title="Click to toggle Live POV">
             <span class="status-dot open" id="hdrPovDot"></span> POV: <span id="hdrPovText">Open</span>
           </button>
-          <button type="button" class="status-chip" id="hdrPotwChip" onclick="toggleSystemStatus('POTW_STATUS')" title="Click to toggle Photo of the Week">
+          <button type="button" class="status-chip" onclick="toggleSystemStatus('POTW_STATUS')" title="Click to toggle Photo of the Week">
             <span class="status-dot open" id="hdrPotwDot"></span> POTW: <span id="hdrPotwText">Open</span>
           </button>
           <span class="admin-user-pill" id="adminSessionInfo">Admin</span>
@@ -725,7 +913,7 @@
     </nav>
 
     <main class="workspace">
-      <!-- Primary View: Review Queue (80/20 Pareto Focus) -->
+      <!-- Primary View: Review Queue -->
       <section id="viewQueue">
         <div class="toolbar">
           <div class="filter-pills">
@@ -751,67 +939,157 @@
         </div>
       </section>
 
-      <!-- Secondary View: Portal Settings -->
+      <!-- Secondary View: Portal Settings & Frame Studio -->
       <section id="viewSettings" class="hidden">
-        <div class="settings-grid">
+        <div class="settings-stack">
+          <div class="settings-top-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Event &amp; Weekly Challenge</h3>
+                  <p class="panel-sub">Labels shown automatically on the student portal.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="eventNameInput">Active Live POV Event Name</label>
+                <input type="text" id="eventNameInput" class="input" placeholder="e.g. LCC Intramurals 2026" />
+              </div>
+
+              <div class="field">
+                <label for="potwThemeInput">Photo of the Week Theme</label>
+                <input type="text" id="potwThemeInput" class="input" placeholder="e.g. Week 4: Golden Hour on Campus" />
+              </div>
+
+              <button type="button" id="btnSaveSettings" class="btn btn-accent" onclick="savePortalSettings()">Save Event &amp; Theme</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Portal Availability &amp; Sharing</h3>
+                  <p class="panel-sub">Open or pause modes and copy the public link.</p>
+                </div>
+              </div>
+
+              <div class="toggle-list">
+                <label class="toggle-item" for="povSwitch">
+                  <div>
+                    <strong>Live Event POV</strong>
+                    <small>Framed snapshots during active campus events</small>
+                  </div>
+                  <span class="ios-switch">
+                    <input type="checkbox" id="povSwitch" onchange="toggleSystemStatus('POV_STATUS')" />
+                    <span class="ios-slider"></span>
+                  </span>
+                </label>
+
+                <label class="toggle-item" for="potwSwitch">
+                  <div>
+                    <strong>Photo of the Week</strong>
+                    <small>Clean entries for weekly challenges</small>
+                  </div>
+                  <span class="ios-switch">
+                    <input type="checkbox" id="potwSwitch" onchange="toggleSystemStatus('POTW_STATUS')" />
+                    <span class="ios-slider"></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field" style="margin-bottom: 0;">
+                <label for="portalLink">Student Portal Link</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="portalLink" class="input" readonly style="background: var(--surface-subtle); color: var(--ink-secondary);" />
+                  <button type="button" class="btn btn-outline" onclick="copyPortalLink()">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frame Studio Panel -->
           <div class="panel">
-            <h3>Active Event &amp; Challenge Configuration</h3>
-            <p class="panel-sub">Updates sync automatically to the student submission portal.</p>
-
-            <div class="field">
-              <label for="eventNameInput">Active Live POV Event Name</label>
-              <input type="text" id="eventNameInput" class="input" placeholder="e.g. LCC Intramurals 2026" />
+            <div class="panel-head">
+              <div>
+                <h3>Event Frame Studio &amp; Library</h3>
+                <p class="panel-sub">Paste (<span class="kbd">Ctrl + V</span>), drop, or upload a transparent 4:5 PNG frame (1080&times;1350) for Live Event POV.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger-ghost" onclick="clearDeployedFrame()">Clear Active Frame</button>
             </div>
 
-            <div class="field">
-              <label for="potwThemeInput">Photo of the Week Theme</label>
-              <input type="text" id="potwThemeInput" class="input" placeholder="e.g. Week 4: Golden Hour on Campus" />
-            </div>
+            <div class="frame-studio">
+              <div>
+                <!-- Ctrl+V / Drag-Drop / Click Uploader -->
+                <div id="framePasteZone" class="paste-zone" onclick="document.getElementById('frameFileInput').click()"
+                     ondragover="handleFrameDragOver(event)" ondragleave="handleFrameDragLeave(event)" ondrop="handleFrameDrop(event)">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <div class="paste-zone-title">Press <span class="kbd">Ctrl + V</span> to paste a frame, or click to upload PNG</div>
+                  <div class="paste-zone-hint">Supports transparent PNG overlays copied from Canva, Photoshop, or your computer. Recommended ratio: 4:5 (1080 &times; 1350 px).</div>
+                </div>
+                <input type="file" id="frameFileInput" accept="image/png,image/webp,image/jpeg" style="display:none;" onchange="handleFrameFilePick(event)" />
 
-            <div class="field">
-              <label for="frameUrlInput">Transparent Event Frame URL (PNG or Google Drive link)</label>
-              <input type="text" id="frameUrlInput" class="input" placeholder="Paste direct PNG or Drive share link..." />
-              <div id="framePreviewBox" class="frame-preview-box">
-                <img id="framePreviewImg" src="" alt="Event frame preview" />
+                <!-- Staged Frame Controls (appears when a frame is pasted/selected) -->
+                <div id="stagedBar" class="staged-bar">
+                  <div class="field" style="margin-bottom:0;">
+                    <label for="stagedFrameName">Frame Name (saved to Library)</label>
+                    <input type="text" id="stagedFrameName" class="input" placeholder="e.g. Foundation Day 2026 Frame" />
+                  </div>
+                  <div class="staged-actions">
+                    <button type="button" id="btnUploadDeploy" class="btn btn-accent" onclick="uploadStagedFrame(true)">Upload &amp; Deploy Live</button>
+                    <button type="button" id="btnUploadSaveOnly" class="btn btn-outline" onclick="uploadStagedFrame(false)">Save to Library Only</button>
+                    <button type="button" class="btn btn-outline" onclick="cancelStagedFrame()">Cancel</button>
+                  </div>
+                </div>
+
+                <!-- Sample Reference Tools -->
+                <div class="ref-row">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="previewSampleFrame()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Preview Sample Frame
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="downloadSampleTemplate()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download 1080&times;1350 Template PNG
+                  </button>
+                </div>
+
+                <!-- Optional Direct URL Override -->
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="frameUrlInput">Or set direct Frame URL manually</label>
+                  <div style="display:flex; gap:8px;">
+                    <input type="text" id="frameUrlInput" class="input" placeholder="e.g. frame.png or direct PNG link..." />
+                    <button type="button" class="btn btn-outline" onclick="applyManualFrameUrl()">Set URL</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live 4:5 Mock Preview -->
+              <div class="mock-column">
+                <div class="mock-header">
+                  <span>Live Student Mock View</span>
+                  <div class="mock-bg-tabs">
+                    <button type="button" class="mock-bg-btn active" id="mockBgPhoto" onclick="setMockBg('photo')">Photo</button>
+                    <button type="button" class="mock-bg-btn" id="mockBgDark" onclick="setMockBg('dark')">Night</button>
+                    <button type="button" class="mock-bg-btn" id="mockBgGrid" onclick="setMockBg('grid')">Alpha</button>
+                  </div>
+                </div>
+
+                <div id="mockViewport" class="mock-viewport">
+                  <img id="mockPhotoLayer" class="mock-photo-layer" alt="Mock student photo" />
+                  <img id="mockFrameLayer" class="mock-frame-layer" alt="Frame overlay preview" />
+                </div>
+
+                <div id="mockStatusNote" class="mock-status-note">Showing active deployed frame</div>
               </div>
             </div>
 
-            <button type="button" id="btnSaveSettings" class="btn btn-accent" onclick="savePortalSettings()">Save Changes</button>
-          </div>
-
-          <div class="panel">
-            <h3>Portal Availability &amp; Sharing</h3>
-            <p class="panel-sub">Control which submission tabs students can access.</p>
-
-            <div class="toggle-list">
-              <label class="toggle-item" for="povSwitch">
-                <div>
-                  <strong>Live Event POV</strong>
-                  <small>Accept framed snapshots during campus events</small>
-                </div>
-                <span class="ios-switch">
-                  <input type="checkbox" id="povSwitch" onchange="toggleSystemStatus('POV_STATUS')" />
-                  <span class="ios-slider"></span>
-                </span>
-              </label>
-
-              <label class="toggle-item" for="potwSwitch">
-                <div>
-                  <strong>Photo of the Week</strong>
-                  <small>Accept clean entries for weekly challenges</small>
-                </div>
-                <span class="ios-switch">
-                  <input type="checkbox" id="potwSwitch" onchange="toggleSystemStatus('POTW_STATUS')" />
-                  <span class="ios-slider"></span>
-                </span>
-              </label>
-            </div>
-
-            <div class="field" style="margin-bottom: 0;">
-              <label for="portalLink">Student Portal Link</label>
-              <div style="display:flex; gap:8px;">
-                <input type="text" id="portalLink" class="input" readonly style="background: var(--surface-subtle); color: var(--ink-secondary);" />
-                <button type="button" class="btn btn-outline" onclick="copyPortalLink()">Copy</button>
+            <!-- Saved & Previously Deployed Frames Library -->
+            <div class="library-section">
+              <div class="library-head">
+                <h4>Previously Uploaded Frames (<span id="frameLibCount">0</span>)</h4>
+                <button type="button" class="btn btn-sm btn-outline" onclick="loadFrameLibrary()">Reload Library</button>
+              </div>
+              <div id="frameLibraryGrid" class="library-grid">
+                <div style="font-size:13px; color:var(--ink-muted); grid-column:1/-1;">Loading frame history...</div>
               </div>
             </div>
           </div>
@@ -825,10 +1103,418 @@
     let loggedInAdminName = "";
     let systemSettings = {};
     let pendingItems = [];
+    let frameLibrary = [];
     let activeFilter = "ALL";
     let toastTimer = null;
+    let stagedFrameDataUrl = null;
     const imageCache = {};
 
+    /* ---------------- Mock Photo & Sample Frame Generators ---------------- */
+    const MOCK_SCENES = {
+      photo: buildMockPhotoDataUrl("day"),
+      dark: buildMockPhotoDataUrl("night")
+    };
+
+    function buildMockPhotoDataUrl(variant) {
+      const isNight = variant === "night";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${isNight ? '#0f172a' : '#38bdf8'}"/>
+              <stop offset="55%" stop-color="${isNight ? '#1e293b' : '#bae6fd'}"/>
+              <stop offset="100%" stop-color="${isNight ? '#334155' : '#fde68a'}"/>
+            </linearGradient>
+            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${isNight ? '#1e293b' : '#475569'}"/>
+              <stop offset="100%" stop-color="${isNight ? '#0b1120' : '#1e293b'}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#sky)"/>
+          <circle cx="${isNight ? 310 : 300}" cy="110" r="${isNight ? 28 : 42}" fill="${isNight ? '#f8fafc' : '#fef08a'}" opacity="${isNight ? 0.85 : 0.9}"/>
+          <path d="M0 320 Q110 275 210 310 T400 295 L400 500 L0 500 Z" fill="${isNight ? '#1e3a5f' : '#64748b'}" opacity="0.45"/>
+          <rect x="35" y="255" width="130" height="120" rx="4" fill="${isNight ? '#1e293b' : '#e2e8f0'}"/>
+          <rect x="52" y="275" width="24" height="28" rx="2" fill="${isNight ? '#fbbf24' : '#64748b'}" opacity="0.75"/>
+          <rect x="88" y="275" width="24" height="28" rx="2" fill="${isNight ? '#fbbf24' : '#64748b'}" opacity="0.75"/>
+          <rect x="124" y="275" width="24" height="28" rx="2" fill="${isNight ? '#334155' : '#64748b'}" opacity="0.6"/>
+          <rect x="0" y="365" width="400" height="135" fill="url(#ground)"/>
+          <circle cx="205" cy="245" r="34" fill="${isNight ? '#cbd5e1' : '#334155'}"/>
+          <path d="M142 365 C142 305 268 305 268 365 Z" fill="${isNight ? '#94a3b8' : '#1e293b'}"/>
+          <text x="200" y="425" text-anchor="middle" fill="#ffffff" opacity="0.65" font-family="sans-serif" font-size="13" font-weight="600">Sample Student Snapshot (4:5)</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function generateSampleFrameDataUrl(includeGuides) {
+      const c = document.createElement("canvas");
+      c.width = 1080;
+      c.height = 1350;
+      const ctx = c.getContext("2d");
+
+      // Crisp border accent frame
+      ctx.strokeStyle = "rgba(255,255,255,0.92)";
+      ctx.lineWidth = 24;
+      ctx.strokeRect(24, 24, 1032, 1302);
+
+      // Top-left live pill
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      roundRect(ctx, 56, 56, 250, 62, 31);
+      ctx.fill();
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(92, 87, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("LIVE POV", 118, 97);
+
+      // Bottom translucent event banner
+      const grad = ctx.createLinearGradient(0, 1080, 0, 1350);
+      grad.addColorStop(0, "rgba(15, 23, 42, 0)");
+      grad.addColorStop(1, "rgba(15, 23, 42, 0.88)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(12, 1080, 1056, 258);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 44px -apple-system, BlinkMacSystemFont, sans-serif";
+      const eventLabel = (document.getElementById('eventNameInput').value || "CAMPUS EVENT 2026").toUpperCase();
+      ctx.fillText(eventLabel.substring(0, 26), 60, 1242);
+
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "600 26px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("LCC INFOMEDIA  •  LA CONSOLACION COLLEGE – BAIS", 60, 1288);
+
+      if (includeGuides) {
+        ctx.strokeStyle = "rgba(59, 130, 246, 0.65)";
+        ctx.setLineDash([14, 10]);
+        ctx.lineWidth = 4;
+        ctx.strokeRect(90, 160, 900, 940);
+        ctx.fillStyle = "rgba(59, 130, 246, 0.85)";
+        ctx.font = "600 24px sans-serif";
+        ctx.fillText("KEEP CENTER TRANSPARENT FOR STUDENT PHOTO (1080 × 1350)", 145, 680);
+      }
+
+      return c.toDataURL("image/png");
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function setMockBg(mode) {
+      const vp = document.getElementById('mockViewport');
+      const photo = document.getElementById('mockPhotoLayer');
+      document.getElementById('mockBgPhoto').classList.toggle('active', mode === 'photo');
+      document.getElementById('mockBgDark').classList.toggle('active', mode === 'dark');
+      document.getElementById('mockBgGrid').classList.toggle('active', mode === 'grid');
+
+      if (mode === 'grid') {
+        vp.classList.add('bg-grid');
+        photo.style.display = 'none';
+      } else {
+        vp.classList.remove('bg-grid');
+        photo.src = MOCK_SCENES[mode];
+        photo.style.display = 'block';
+      }
+    }
+
+    function updateMockOverlay(src, fileId, noteText) {
+      const layer = document.getElementById('mockFrameLayer');
+      const note = document.getElementById('mockStatusNote');
+      note.innerText = noteText || "";
+
+      if (!src && !fileId) {
+        layer.classList.remove('visible');
+        layer.removeAttribute('src');
+        return;
+      }
+
+      delete layer.dataset.fallbackTried;
+      layer.onerror = () => loadDriveFallback(layer, fileId || '');
+      layer.src = (fileId && imageCache[fileId]) ? imageCache[fileId] : (src || '');
+      layer.classList.add('visible');
+
+      if (!src && fileId) {
+        loadDriveFallback(layer, fileId);
+      }
+    }
+
+    function previewSampleFrame() {
+      const sampleUrl = generateSampleFrameDataUrl(false);
+      updateMockOverlay(sampleUrl, "", "Previewing sample reference frame (not deployed)");
+      showToast("Sample reference frame loaded in Mock View");
+    }
+
+    function downloadSampleTemplate() {
+      const templateUrl = generateSampleFrameDataUrl(true);
+      const a = document.createElement("a");
+      a.href = templateUrl;
+      a.download = "LCC_InfoMedia_Frame_Template_1080x1350.png";
+      a.click();
+      showToast("Template PNG downloaded (1080×1350)");
+    }
+
+    /* ---------------- Frame Ctrl+V Paste / Drag-Drop / File Upload ---------------- */
+    document.addEventListener("paste", (e) => {
+      const settingsVisible = !document.getElementById('viewSettings').classList.contains('hidden');
+      const loggedIn = !document.getElementById('adminDashboard').classList.contains('hidden');
+      if (!settingsVisible || !loggedIn) return;
+
+      const items = (e.clipboardData || window.clipboardData)?.items;
+      if (!items) return;
+
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          e.preventDefault();
+          const file = item.getAsFile();
+          if (file) stageFrameFile(file, "Pasted Event Frame");
+          return;
+        }
+      }
+    });
+
+    function handleFrameDragOver(e) {
+      e.preventDefault();
+      document.getElementById('framePasteZone').classList.add('dragover');
+    }
+
+    function handleFrameDragLeave() {
+      document.getElementById('framePasteZone').classList.remove('dragover');
+    }
+
+    function handleFrameDrop(e) {
+      e.preventDefault();
+      document.getElementById('framePasteZone').classList.remove('dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith("image/")) {
+        stageFrameFile(file, file.name.replace(/\.[^.]+$/, ""));
+      }
+    }
+
+    function handleFrameFilePick(e) {
+      const file = e.target.files?.[0];
+      if (file) {
+        stageFrameFile(file, file.name.replace(/\.[^.]+$/, ""));
+      }
+      e.target.value = "";
+    }
+
+    function stageFrameFile(file, defaultName) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          // Keep transparency with PNG, cap max dimension at 1350px for fast uploads
+          const MAX = 1350;
+          let w = img.width;
+          let h = img.height;
+          if (w > MAX || h > MAX) {
+            const scale = Math.min(MAX / w, MAX / h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          stagedFrameDataUrl = c.toDataURL("image/png");
+          document.getElementById('stagedFrameName').value = defaultName || "Event Frame";
+          document.getElementById('stagedBar').classList.add('visible');
+          updateMockOverlay(stagedFrameDataUrl, "", "Staged frame preview (ready to upload)");
+          showToast("Frame pasted! Previewing on Mock View");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function cancelStagedFrame() {
+      stagedFrameDataUrl = null;
+      document.getElementById('stagedBar').classList.remove('visible');
+      showActiveFrameInMock();
+    }
+
+    function uploadStagedFrame(deployNow) {
+      if (!stagedFrameDataUrl) return;
+      const btnDeploy = document.getElementById('btnUploadDeploy');
+      const btnSave = document.getElementById('btnUploadSaveOnly');
+      btnDeploy.disabled = true;
+      btnSave.disabled = true;
+      btnDeploy.innerText = deployNow ? "Uploading & Deploying..." : "Upload & Deploy Live";
+      btnSave.innerText = !deployNow ? "Saving..." : "Save to Library Only";
+
+      const frameName = document.getElementById('stagedFrameName').value.trim() || "Event Frame";
+
+      postApi({
+        action: "uploadFrame",
+        base64Data: stagedFrameDataUrl,
+        frameName: frameName,
+        deployNow: deployNow,
+        admin: loggedInAdminName
+      }).then(res => {
+        btnDeploy.disabled = false;
+        btnSave.disabled = false;
+        btnDeploy.innerText = "Upload & Deploy Live";
+        btnSave.innerText = "Save to Library Only";
+
+        if (res.success && res.frame) {
+          // Cache locally for instant crisp display
+          if (res.frame.fileId) imageCache[res.frame.fileId] = stagedFrameDataUrl;
+          stagedFrameDataUrl = null;
+          document.getElementById('stagedBar').classList.remove('visible');
+          frameLibrary.unshift(res.frame);
+
+          if (deployNow) {
+            systemSettings.ACTIVE_FRAME_URL = res.frame.rawUrl;
+            systemSettings.ACTIVE_FRAME_FILE_ID = res.frame.fileId;
+            systemSettings.ACTIVE_FRAME_RENDER_URL = res.frame.url;
+            document.getElementById('frameUrlInput').value = res.frame.rawUrl;
+            showToast("Frame uploaded & deployed live!");
+          } else {
+            showToast("Frame saved to Library");
+          }
+
+          renderFrameLibrary();
+          showActiveFrameInMock();
+        } else {
+          showToast("Upload failed: " + (res.error || "Unknown error"));
+        }
+      }).catch(() => {
+        btnDeploy.disabled = false;
+        btnSave.disabled = false;
+        btnDeploy.innerText = "Upload & Deploy Live";
+        btnSave.innerText = "Save to Library Only";
+        showToast("Connection error while uploading frame");
+      });
+    }
+
+    function loadFrameLibrary() {
+      fetch(`${APPS_SCRIPT_URL}?action=getFrames`)
+        .then(res => res.json())
+        .then(res => {
+          frameLibrary = (res.success && Array.isArray(res.frames)) ? res.frames : [];
+          renderFrameLibrary();
+        })
+        .catch(() => {
+          document.getElementById('frameLibraryGrid').innerHTML =
+            '<div style="font-size:13px; color:var(--danger); grid-column:1/-1;">Failed to load frame library.</div>';
+        });
+    }
+
+    function renderFrameLibrary() {
+      const grid = document.getElementById('frameLibraryGrid');
+      document.getElementById('frameLibCount').innerText = frameLibrary.length;
+
+      if (frameLibrary.length === 0) {
+        grid.innerHTML = '<div style="font-size:13px; color:var(--ink-muted); grid-column:1/-1;">No frames uploaded yet. Paste a transparent PNG above to build your library.</div>';
+        return;
+      }
+
+      grid.innerHTML = frameLibrary.map(f => {
+        const isActive = Boolean(
+          (systemSettings.ACTIVE_FRAME_FILE_ID && f.fileId && systemSettings.ACTIVE_FRAME_FILE_ID === f.fileId) ||
+          (systemSettings.ACTIVE_FRAME_URL && f.rawUrl && systemSettings.ACTIVE_FRAME_URL === f.rawUrl)
+        );
+        const dateStr = f.timestamp
+          ? new Date(f.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
+          : '';
+        const imgSrc = (f.fileId && imageCache[f.fileId]) ? imageCache[f.fileId] : f.url;
+
+        return `
+          <div class="frame-card ${isActive ? 'is-active' : ''}">
+            <div class="frame-thumb-wrap" onclick="previewSavedFrame('${escapeHtml(f.id)}')" title="Click to preview on Mock View">
+              <img src="${escapeHtml(imgSrc)}" onerror="loadDriveFallback(this, '${escapeHtml(f.fileId || '')}')" alt="${escapeHtml(f.name)}" loading="lazy" />
+              ${isActive ? '<span class="active-tag">Active</span>' : ''}
+            </div>
+            <div class="frame-card-body">
+              <div class="frame-card-title" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>
+              <div class="frame-card-date">${escapeHtml(dateStr)}</div>
+              <div class="frame-card-actions">
+                <button type="button" class="btn-outline" onclick="previewSavedFrame('${escapeHtml(f.id)}')">Preview</button>
+                <button type="button" class="${isActive ? 'btn-outline' : 'btn-accent'}" ${isActive ? 'disabled' : ''} onclick="deploySavedFrame('${escapeHtml(f.id)}')">${isActive ? 'Live' : 'Deploy'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function previewSavedFrame(frameId) {
+      const f = frameLibrary.find(item => String(item.id) === String(frameId));
+      if (!f) return;
+      updateMockOverlay(f.url, f.fileId, `Previewing: ${f.name}`);
+    }
+
+    function deploySavedFrame(frameId) {
+      const f = frameLibrary.find(item => String(item.id) === String(frameId));
+      if (!f) return;
+
+      // Optimistic update
+      systemSettings.ACTIVE_FRAME_URL = f.rawUrl;
+      systemSettings.ACTIVE_FRAME_FILE_ID = f.fileId;
+      systemSettings.ACTIVE_FRAME_RENDER_URL = f.url;
+      document.getElementById('frameUrlInput').value = f.rawUrl;
+      renderFrameLibrary();
+      showActiveFrameInMock();
+      showToast(`Deployed "${f.name}"`);
+
+      postApi({
+        action: "deployFrame",
+        rawUrl: f.rawUrl,
+        fileId: f.fileId,
+        admin: loggedInAdminName
+      }).catch(() => showToast("Sync error deploying frame"));
+    }
+
+    function clearDeployedFrame() {
+      systemSettings.ACTIVE_FRAME_URL = "";
+      systemSettings.ACTIVE_FRAME_FILE_ID = "";
+      systemSettings.ACTIVE_FRAME_RENDER_URL = "";
+      document.getElementById('frameUrlInput').value = "";
+      renderFrameLibrary();
+      showActiveFrameInMock();
+      showToast("Active event frame cleared");
+
+      postApi({ action: "deployFrame", clear: true, admin: loggedInAdminName })
+        .catch(() => showToast("Sync error clearing frame"));
+    }
+
+    function applyManualFrameUrl() {
+      const url = document.getElementById('frameUrlInput').value.trim();
+      postApi({
+        action: "updateSettingsBatch",
+        updates: { ACTIVE_FRAME_URL: url },
+        admin: loggedInAdminName
+      }).then(res => {
+        if (res.success) {
+          showToast("Frame URL updated");
+          loadSettings();
+        } else {
+          showToast("Error: " + res.error);
+        }
+      });
+    }
+
+    function showActiveFrameInMock() {
+      const url = systemSettings.ACTIVE_FRAME_RENDER_URL || systemSettings.ACTIVE_FRAME_URL;
+      const fid = systemSettings.ACTIVE_FRAME_FILE_ID;
+      if (url || fid) {
+        updateMockOverlay(url, fid, "Showing active deployed frame");
+      } else {
+        updateMockOverlay("", "", "No active frame deployed");
+      }
+    }
+
+    /* ---------------- Image Fallback Proxy ---------------- */
     function loadDriveFallback(imgEl, fileId) {
       if (!fileId || imgEl.dataset.fallbackTried) return;
       imgEl.dataset.fallbackTried = "1";
@@ -849,6 +1535,7 @@
         .catch(() => {});
     }
 
+    /* ---------------- Core Console Logic ---------------- */
     function postApi(payload) {
       return fetch(APPS_SCRIPT_URL, {
         method: 'POST',
@@ -862,7 +1549,7 @@
       el.innerText = text;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function switchView(view) {
@@ -870,6 +1557,9 @@
       document.getElementById('viewSettings').classList.toggle('hidden', view !== 'settings');
       document.getElementById('tabQueue').classList.toggle('active', view === 'queue');
       document.getElementById('tabSettings').classList.toggle('active', view === 'settings');
+      if (view === 'settings' && frameLibrary.length === 0) {
+        loadFrameLibrary();
+      }
     }
 
     function handleAdminLogin(e) {
@@ -893,6 +1583,7 @@
             document.getElementById('adminDashboard').classList.remove('hidden');
             document.getElementById('adminSessionInfo').innerText = res.fullName;
             document.getElementById('portalLink').value = new URL('index.html', window.location.href).href;
+            setMockBg('photo');
             loadDashboardData();
           } else {
             errDiv.innerText = res.error || "Invalid credentials.";
@@ -908,6 +1599,7 @@
     function loadDashboardData() {
       loadSettings();
       loadPendingQueue();
+      loadFrameLibrary();
     }
 
     function loadSettings() {
@@ -919,17 +1611,9 @@
             document.getElementById('eventNameInput').value = systemSettings.ACTIVE_EVENT_NAME || "";
             document.getElementById('potwThemeInput').value = systemSettings.ACTIVE_POTW_THEME || "";
             document.getElementById('frameUrlInput').value = systemSettings.ACTIVE_FRAME_URL || "";
-
-            const framePreviewUrl = systemSettings.ACTIVE_FRAME_RENDER_URL || systemSettings.ACTIVE_FRAME_URL;
-            const previewBox = document.getElementById('framePreviewBox');
-            if (framePreviewUrl) {
-              document.getElementById('framePreviewImg').src = framePreviewUrl;
-              previewBox.classList.add('visible');
-            } else {
-              previewBox.classList.remove('visible');
-            }
-
             syncStatusUI();
+            if (!stagedFrameDataUrl) showActiveFrameInMock();
+            renderFrameLibrary();
           }
         });
     }
@@ -955,16 +1639,15 @@
 
       const updates = {
         ACTIVE_EVENT_NAME: document.getElementById('eventNameInput').value.trim(),
-        ACTIVE_POTW_THEME: document.getElementById('potwThemeInput').value.trim(),
-        ACTIVE_FRAME_URL: document.getElementById('frameUrlInput').value.trim()
+        ACTIVE_POTW_THEME: document.getElementById('potwThemeInput').value.trim()
       };
 
       postApi({ action: "updateSettingsBatch", updates, admin: loggedInAdminName })
         .then(res => {
           btn.disabled = false;
-          btn.innerText = "Save Changes";
+          btn.innerText = "Save Event & Theme";
           if (res.success) {
-            showToast("Portal settings saved");
+            showToast("Event & theme updated");
             loadSettings();
           } else {
             showToast("Error: " + res.error);
@@ -972,7 +1655,7 @@
         })
         .catch(() => {
           btn.disabled = false;
-          btn.innerText = "Save Changes";
+          btn.innerText = "Save Event & Theme";
           showToast("Connection error while saving");
         });
     }
@@ -981,7 +1664,6 @@
       const currentVal = systemSettings[key] || "OPEN";
       const newVal = currentVal === "OPEN" ? "CLOSED" : "OPEN";
 
-      // Optimistic UI update for snappy app feel
       systemSettings[key] = newVal;
       syncStatusUI();
 
@@ -1059,11 +1741,12 @@
           ? new Date(p.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
           : '';
         const hasCaption = Boolean(String(p.caption || '').trim());
+        const imgSrc = (p.fileId && imageCache[p.fileId]) ? imageCache[p.fileId] : p.url;
 
         return `
           <article class="review-card" id="card-${escapeHtml(p.id)}">
             <div class="review-img-wrap" onclick="openLightbox('${escapeHtml(p.id)}')">
-              <img src="${escapeHtml(p.url)}" onerror="loadDriveFallback(this, '${escapeHtml(p.fileId || '')}')" alt="Submission" loading="lazy" />
+              <img src="${escapeHtml(imgSrc)}" onerror="loadDriveFallback(this, '${escapeHtml(p.fileId || '')}')" alt="Submission" loading="lazy" />
               <span class="mode-pill ${isPotw ? 'potw' : ''}">${isPotw ? 'Photo of the Week' : 'Live POV'}</span>
             </div>
             <div class="review-body">
@@ -1090,34 +1773,29 @@
       }).join('');
     }
 
+    // Optimistic instant moderation with automatic rollback on failure
     function processReview(subId, decision) {
       closeLightbox();
-      const card = document.getElementById(`card-${subId}`);
-      if (card) {
-        card.style.opacity = "0.45";
-        card.querySelectorAll('button').forEach(b => b.disabled = true);
-      }
+      const idx = pendingItems.findIndex(item => String(item.id) === String(subId));
+      if (idx === -1) return;
+
+      const removedItem = pendingItems[idx];
+      pendingItems.splice(idx, 1);
+      renderQueue();
+      showToast(decision === 'APPROVE' ? 'Approved — moving to folder' : 'Rejected — moving to folder');
 
       postApi({ action: "evaluate", id: subId, decision, admin: loggedInAdminName })
         .then(res => {
-          if (res.success) {
-            pendingItems = pendingItems.filter(item => item.id !== subId);
+          if (!res.success) {
+            pendingItems.splice(idx, 0, removedItem);
             renderQueue();
-            showToast(decision === 'APPROVE' ? 'Moved to Approved folder' : 'Moved to Rejected folder');
-          } else {
-            showToast("Error: " + res.error);
-            if (card) {
-              card.style.opacity = "1";
-              card.querySelectorAll('button').forEach(b => b.disabled = false);
-            }
+            showToast("Sync failed — item restored: " + (res.error || ""));
           }
         })
         .catch(() => {
-          showToast("Network error while moderating");
-          if (card) {
-            card.style.opacity = "1";
-            card.querySelectorAll('button').forEach(b => b.disabled = false);
-          }
+          pendingItems.splice(idx, 0, removedItem);
+          renderQueue();
+          showToast("Network error — item restored");
         });
     }
 
@@ -1134,6 +1812,7 @@
       delete lbImg.dataset.fallbackTried;
       lbImg.onerror = () => loadDriveFallback(lbImg, item.fileId || '');
       lbImg.src = (item.fileId && imageCache[item.fileId]) ? imageCache[item.fileId] : (item.fullUrl || item.url);
+
       const badge = document.getElementById('lbModeBadge');
       badge.innerText = isPotw ? "Photo of the Week" : "Live Event POV";
       badge.style.color = isPotw ? "var(--potw)" : "var(--accent)";
