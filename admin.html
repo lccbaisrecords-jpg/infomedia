@@ -827,6 +827,27 @@
     let pendingItems = [];
     let activeFilter = "ALL";
     let toastTimer = null;
+    const imageCache = {};
+
+    function loadDriveFallback(imgEl, fileId) {
+      if (!fileId || imgEl.dataset.fallbackTried) return;
+      imgEl.dataset.fallbackTried = "1";
+
+      if (imageCache[fileId]) {
+        imgEl.src = imageCache[fileId];
+        return;
+      }
+
+      fetch(`${APPS_SCRIPT_URL}?action=getImageData&id=${encodeURIComponent(fileId)}`)
+        .then(res => res.json())
+        .then(res => {
+          if (res.success && res.dataUrl) {
+            imageCache[fileId] = res.dataUrl;
+            imgEl.src = res.dataUrl;
+          }
+        })
+        .catch(() => {});
+    }
 
     function postApi(payload) {
       return fetch(APPS_SCRIPT_URL, {
@@ -1042,7 +1063,7 @@
         return `
           <article class="review-card" id="card-${escapeHtml(p.id)}">
             <div class="review-img-wrap" onclick="openLightbox('${escapeHtml(p.id)}')">
-              <img src="${escapeHtml(p.url)}" onerror="this.onerror=null; this.src='${escapeHtml(p.fallbackUrl || p.url)}';" alt="Submission" loading="lazy" />
+              <img src="${escapeHtml(p.url)}" onerror="loadDriveFallback(this, '${escapeHtml(p.fileId || '')}')" alt="Submission" loading="lazy" />
               <span class="mode-pill ${isPotw ? 'potw' : ''}">${isPotw ? 'Photo of the Week' : 'Live POV'}</span>
             </div>
             <div class="review-body">
@@ -1109,7 +1130,10 @@
         ? new Date(item.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
         : '';
 
-      document.getElementById('lightboxImg').src = item.fullUrl || item.url;
+      const lbImg = document.getElementById('lightboxImg');
+      delete lbImg.dataset.fallbackTried;
+      lbImg.onerror = () => loadDriveFallback(lbImg, item.fileId || '');
+      lbImg.src = (item.fileId && imageCache[item.fileId]) ? imageCache[item.fileId] : (item.fullUrl || item.url);
       const badge = document.getElementById('lbModeBadge');
       badge.innerText = isPotw ? "Photo of the Week" : "Live Event POV";
       badge.style.color = isPotw ? "var(--potw)" : "var(--accent)";
