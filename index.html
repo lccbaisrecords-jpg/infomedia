@@ -1028,38 +1028,83 @@
         .catch(() => {});
     }
 
+    let activeFrameImg = null;
+    let activeFramePromise = null;
+
     function loadActiveEventFrame(renderUrl, fileId) {
       const frameEl = document.getElementById('eventFrame');
+      activeFrameImg = null;
+
       if (!renderUrl && !fileId) {
         frameEl.style.backgroundImage = "";
         frameEl.classList.remove('has-custom-frame');
+        activeFramePromise = null;
         return;
       }
 
-      const applySrc = (src) => {
-        frameEl.style.backgroundImage = `url('${src}')`;
-        frameEl.classList.add('has-custom-frame');
-      };
-
-      if (renderUrl) {
-        const probe = new Image();
-        probe.onload = () => applySrc(renderUrl);
-        probe.onerror = () => {
-          if (fileId) fetchFrameViaProxy(fileId, applySrc);
+      const loadImageFromSrc = (src) => new Promise((resolve) => {
+        const img = new Image();
+        if (!src.startsWith("data:")) img.crossOrigin = "anonymous";
+        img.onload = () => {
+          activeFrameImg = img;
+          frameEl.style.backgroundImage = `url('${src}')`;
+          frameEl.classList.add('has-custom-frame');
+          resolve(img);
         };
-        probe.src = renderUrl;
-      } else if (fileId) {
-        fetchFrameViaProxy(fileId, applySrc);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+
+      // Use Apps Script data-URL proxy for Drive frames so canvas baking is 100% CORS-safe
+      if (fileId) {
+        activeFramePromise = fetch(`${APPS_SCRIPT_URL}?action=getImageData&id=${encodeURIComponent(fileId)}`)
+          .then(res => res.json())
+          .then(res => (res.success && res.dataUrl) ? loadImageFromSrc(res.dataUrl) : (renderUrl ? loadImageFromSrc(renderUrl) : null))
+          .catch(() => renderUrl ? loadImageFromSrc(renderUrl) : null);
+      } else if (renderUrl) {
+        activeFramePromise = loadImageFromSrc(renderUrl);
       }
     }
 
-    function fetchFrameViaProxy(fileId, onReady) {
-      fetch(`${APPS_SCRIPT_URL}?action=getImageData&id=${encodeURIComponent(fileId)}`)
-        .then(res => res.json())
-        .then(res => {
-          if (res.success && res.dataUrl) onReady(res.dataUrl);
-        })
-        .catch(() => {});
+    function compositeWithFrame(rawBase64, frameImg) {
+      return new Promise((resolve) => {
+        const photo = new Image();
+        photo.onload = () => {
+          const targetW = 1080;
+          const targetH = 1350;
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+
+          // Match exact 4:5 viewfinder framing (object-fit: cover center crop)
+          const photoRatio = photo.width / photo.height;
+          const targetRatio = targetW / targetH;
+          let sx = 0, sy = 0, sWidth = photo.width, sHeight = photo.height;
+
+          if (photoRatio > targetRatio) {
+            sWidth = photo.height * targetRatio;
+            sx = (photo.width - sWidth) / 2;
+          } else {
+            sHeight = photo.width / targetRatio;
+            sy = (photo.height - sHeight) / 2;
+          }
+
+          ctx.drawImage(photo, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
+
+          // Stamp transparent PNG frame directly onto the 4:5 image
+          if (frameImg && frameImg.complete && frameImg.naturalWidth > 0) {
+            try {
+              ctx.drawImage(frameImg, 0, 0, targetW, targetH);
+              resolve(canvas.toDataURL('image/jpeg', 0.84));
+              return;
+            } catch (err) {}
+          }
+          resolve(rawBase64);
+        };
+        photo.onerror = () => resolve(rawBase64);
+        photo.src = rawBase64;
+      });
     }
 
     function applyPortalStatus() {
@@ -1475,9 +1520,14 @@
       progressWrap.classList.add('active');
       progressFill.style.width = "15%";
 
+      if (currentMode === "EVENT_POV" && activeFramePromise) {
+        progressLabel.innerText = "Applying event frame...";
+        await activeFramePromise;
+      }
+
       let successCount = 0;
       let lastError = "";
-      const firstThumb = processedImages[0];
+      let firstThumb = processedImages[0];
       const eventTitle = document.getElementById('eventOrChallengeName').value.trim();
 
       for (let i = 0; i < total; i++) {
@@ -1486,6 +1536,12 @@
           : `Uploading photo ${i + 1} of ${total}...`;
         progressFill.style.width = `${Math.round(((i + 0.4) / total) * 100)}%`;
 
+        let finalBase64 = processedImages[i];
+        if (currentMode === "EVENT_POV" && activeFrameImg) {
+          finalBase64 = await compositeWithFrame(processedImages[i], activeFrameImg);
+        }
+        if (i === 0) firstThumb = finalBase64;
+
         const payload = {
           action: "upload",
           submissionType: currentMode,
@@ -1493,7 +1549,7 @@
           senderName: document.getElementById('senderName').value,
           isAnonymous: document.getElementById('isAnonymous').checked,
           caption: document.getElementById('caption').value,
-          base64Data: processedImages[i],
+          base64Data: finalBase64,
           privacyConsent: true
         };
 
